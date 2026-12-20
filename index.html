@@ -787,6 +787,49 @@
       </section>
     </div>
 
+      <details class="more extras" id="projDetails">
+        <summary>פרטי הפרויקט</summary>
+        <div class="extras-body">
+          <div class="mod-row two">
+            <span class="field-box"><input id="f-client" type="text" enterkeyhint="done" autocomplete="off" spellcheck="false" placeholder="שם לקוח" aria-label="שם לקוח" style="direction:rtl;text-align:right"></span>
+            <span class="field-box"><input id="f-project" type="text" enterkeyhint="done" autocomplete="off" spellcheck="false" placeholder="פרויקט" aria-label="שם פרויקט" style="direction:rtl;text-align:right"></span>
+          </div>
+        </div>
+      </details>
+
+      <details class="more extras" id="priceBox">
+        <summary>מחיר למ״ר</summary>
+        <div class="extras-body">
+          <span class="field-box">
+            <input id="f-price" inputmode="decimal" enterkeyhint="done" autocomplete="off" autocorrect="off" spellcheck="false" value="" placeholder="מחיר" aria-label="מחיר למטר מרובע">
+            <span class="unit">למ״ר</span>
+          </span>
+          <p class="extra-out" id="priceResult" hidden></p>
+        </div>
+      </details>
+
+    <details class="more extras sim-red" id="sim">
+      <summary>הדמיה על הקיר</summary>
+      <div class="extras-body">
+        <label class="fit-btn file-btn">
+          <input type="file" id="simFile" accept="image/*" hidden>
+          <span>צילום או בחירת תמונה של הקיר</span>
+        </label>
+        <p class="hint" id="simHint">התמונה נשארת במכשיר ולא עולה לשום מקום.</p>
+        <div class="sim-stage" id="simStage" hidden>
+          <canvas id="simCanvas"></canvas>
+        </div>
+        <div class="sim-ref" id="simRef" hidden>
+          <span>האורך בין הנקודות</span>
+          <span class="field-box"><input id="simLen" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="למשל 3" aria-label="האורך בין שתי הנקודות במטרים"><span class="unit">מ׳</span></span>
+        </div>
+        <div class="sim-actions" id="simActions" hidden>
+          <button type="button" class="ghost-btn" id="simReset">סימון מחדש</button>
+          <button type="button" class="ghost-btn pdf-btn" id="simSave">שמירת התמונה</button>
+        </div>
+      </div>
+    </details>
+
       <details class="more extras" id="extras">
         <summary>אופציות נוספות</summary>
         <div class="extras-body opt-list">
@@ -866,49 +909,6 @@
           </details>
         </div>
       </details>
-
-      <details class="more extras" id="projDetails">
-        <summary>פרטי הפרויקט</summary>
-        <div class="extras-body">
-          <div class="mod-row two">
-            <span class="field-box"><input id="f-client" type="text" enterkeyhint="done" autocomplete="off" spellcheck="false" placeholder="שם לקוח" aria-label="שם לקוח" style="direction:rtl;text-align:right"></span>
-            <span class="field-box"><input id="f-project" type="text" enterkeyhint="done" autocomplete="off" spellcheck="false" placeholder="פרויקט" aria-label="שם פרויקט" style="direction:rtl;text-align:right"></span>
-          </div>
-        </div>
-      </details>
-
-      <details class="more extras" id="priceBox">
-        <summary>מחיר למ״ר</summary>
-        <div class="extras-body">
-          <span class="field-box">
-            <input id="f-price" inputmode="decimal" enterkeyhint="done" autocomplete="off" autocorrect="off" spellcheck="false" value="" placeholder="מחיר" aria-label="מחיר למטר מרובע">
-            <span class="unit">למ״ר</span>
-          </span>
-          <p class="extra-out" id="priceResult" hidden></p>
-        </div>
-      </details>
-
-    <details class="more extras sim-red" id="sim">
-      <summary>הדמיה על הקיר</summary>
-      <div class="extras-body">
-        <label class="fit-btn file-btn">
-          <input type="file" id="simFile" accept="image/*" hidden>
-          <span>צילום או בחירת תמונה של הקיר</span>
-        </label>
-        <p class="hint" id="simHint">התמונה נשארת במכשיר ולא עולה לשום מקום.</p>
-        <div class="sim-stage" id="simStage" hidden>
-          <canvas id="simCanvas"></canvas>
-        </div>
-        <div class="sim-ref" id="simRef" hidden>
-          <span>האורך בין הנקודות</span>
-          <span class="field-box"><input id="simLen" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="למשל 3" aria-label="האורך בין שתי הנקודות במטרים"><span class="unit">מ׳</span></span>
-        </div>
-        <div class="sim-actions" id="simActions" hidden>
-          <button type="button" class="ghost-btn" id="simReset">סימון מחדש</button>
-          <button type="button" class="ghost-btn pdf-btn" id="simSave">שמירת התמונה</button>
-        </div>
-      </div>
-    </details>
 
     <details class="more">
       <summary>איך זה מחושב</summary>
