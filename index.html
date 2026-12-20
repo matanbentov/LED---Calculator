@@ -1,0 +1,2196 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" class="no-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.remove("no-js");</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="מחשבון LED">
+<title>VideoPlus · מחשבון מסך LED</title>
+<meta name="claude:search" content="מחשבון למסך LED: מזינים רוחב, גובה ופיץ׳ ומקבלים רזולוציה, יחס תמונה, מרחק צפייה, הספק חשמל, נקודות חשמל ותלת־פאזי נקודות רשת ובקר, ובאופן לא חובה גם חישוב הפוך, השוואת פיצ׳ים, סיכום PDF, גם מספר מודולים ומחיר. כלי טלפון כהה עם כפתורים אדומים, בסגנון אפליקציית מחשבון.">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="manifest" href="manifest.json">
+<style>
+  :root {
+    --bg: #050505;
+    --card: #141414;
+    --ink: #0c0c0c;
+    --line: rgba(255, 255, 255, 0.08);
+    --text: #f5f5f5;
+    --muted: #a6a4a3;
+    --mint: #bd0423;
+    --mint-ink: #ffffff;
+    --mint-dim: rgba(189, 4, 35, 0.18);
+    --amber: #bd0423;
+    --amber-dim: rgba(189, 4, 35, 0.16);
+    --blue: #c8c6c4;
+    --danger: #ff6d7a;
+    --radius: 18px;
+  }
+
+  * { box-sizing: border-box; }
+  html { background: var(--bg); color-scheme: dark; }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background:
+      radial-gradient(880px 280px at 50% -100px, rgba(189, 4, 35, 0.28), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+    padding:
+      calc(18px + env(safe-area-inset-top))
+      16px
+      calc(112px + env(safe-area-inset-bottom));
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body.sheet-open { position: fixed; inset-inline: 0; width: 100%; }
+  button, input, textarea { font: inherit; color: inherit; }
+  button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  ::selection { background: rgba(189, 4, 35, 0.45); }
+
+  .wrap { width: min(520px, 100%); margin-inline: auto; }
+  .preview-note { display: none; }
+  .no-js .preview-note { display: block; }
+  .no-js .live, .no-js #reset { display: none; }
+
+  .preview-note {
+    background: #1a0d10;
+    border: 1px solid rgba(189, 4, 35, 0.45);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .preview-note h2 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    line-height: 1.35;
+  }
+  .preview-note p, .preview-note li { margin: 0; color: #f0d5d8; font-size: 15px; line-height: 1.5; }
+  .preview-note p + p, .preview-note ol, .preview-note .alt { margin-top: 10px; }
+  .preview-note ol { padding-inline-start: 1.2em; }
+  .preview-note li + li { margin-top: 6px; }
+  .preview-note code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.86em;
+    direction: ltr;
+    unicode-bidi: isolate;
+    word-break: break-all;
+    color: #ff8d98;
+  }
+  .preview-note a { color: #ff8d98; }
+
+  .top { margin-bottom: 14px; }
+  .logo {
+    display: block;
+    height: 46px;
+    width: auto;
+    max-width: 100%;
+    margin: 0 0 12px;
+  }
+  .title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  h1 { margin: 0; font-size: 21px; font-weight: 700; line-height: 1.2; }
+  .sub { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+
+  .text-btn {
+    border: 0;
+    background: transparent;
+    color: #ff5a68;
+    font-size: 15px;
+    font-weight: 600;
+    min-height: 44px;
+    padding: 0 2px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px;
+  }
+  .stack { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .field { display: block; margin-top: 12px; }
+  .pair .field { margin-top: 0; }
+  .field > span:first-child {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #d7dee5;
+  }
+  .en {
+    color: var(--muted);
+    font-weight: 500;
+    margin-inline-start: 6px;
+  }
+  .field-box {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding-inline: 12px;
+    background: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  .field-box:focus-within {
+    border-color: rgba(189, 4, 35, 0.85);
+    box-shadow: 0 0 0 3px var(--mint-dim);
+  }
+  .field-box.bad { border-color: var(--danger); }
+  .field-box.bad:focus-within {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 3px rgba(255, 141, 125, 0.22);
+  }
+  .field-box input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    padding: 12px 0;
+    font-size: 17px;
+    font-weight: 650;
+    font-weight: 600;
+    direction: ltr;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    caret-color: var(--mint);
+    scroll-margin-top: 24px;
+    scroll-margin-bottom: 24px;
+  }
+  .unit { flex: 0 0 auto; color: var(--muted); font-size: 15px; padding-inline-start: 8px; }
+  .divider { height: 1px; background: var(--line); margin: 14px 0; }
+  .chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin-top: 8px;
+    padding-bottom: 2px;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto;
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 650;
+    font-weight: 600;
+  }
+  .chip[aria-pressed="true"] {
+    background: var(--mint);
+    color: #fff;
+    border-color: transparent;
+  }
+  .chip.power[aria-pressed="true"] {
+    background: #2a2a2a;
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.28);
+  }
+
+  .warn {
+    margin: 10px 2px 0;
+    color: #ff5a68;
+    font-size: 14px;
+    line-height: 1.45;
+    white-space: pre-line;
+  }
+
+  .kicker { margin: 0; color: var(--muted); font-size: 13px; font-weight: 600; }
+  .hero-num {
+    margin: 4px 0 0;
+    font-size: clamp(28px, 8vw, 40px);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--mint);
+  }
+  .hero-sub { margin: 8px 0 0; font-size: 15px; color: #d7dee5; }
+  .fine { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+  .num { font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .span-2 { grid-column: 1 / -1; }
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 12px 14px;
+    min-height: 78px;
+  }
+  .stat strong {
+    display: block;
+    margin-top: 4px;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  .stat em {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-style: normal;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .stat em:empty { display: none; }
+  .span-2 strong { font-size: 28px; }
+
+  .big { margin: 4px 0 0; font-size: 34px; font-weight: 700; line-height: 1.1; }
+  .meta { margin: 6px 0 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
+  .reco { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .reco-num { margin: 4px 0 0; font-size: 40px; font-weight: 700; line-height: 1; }
+  .power-card .reco-num { color: var(--amber); }
+  .net-card .reco-num { color: var(--blue); }
+  .reco-phrase { margin: 6px 0 0; font-size: 16px; font-weight: 650; font-weight: 600; }
+  .note { margin: 8px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .meter {
+    height: 6px;
+    margin-top: 12px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+  .meter > span {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    background: var(--mint);
+  }
+
+  .more {
+    margin-top: 10px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 4px 14px;
+  }
+  .more summary {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    font-weight: 650;
+    font-weight: 600;
+    list-style: none;
+  }
+  .more summary::-webkit-details-marker { display: none; }
+  .more summary::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid var(--muted);
+    border-bottom: 2px solid var(--muted);
+    transform: rotate(45deg) translateY(-2px);
+    flex: 0 0 auto;
+  }
+  .more[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+  .more p { margin: 0 0 12px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+  .more b { color: var(--text); font-weight: 650; font-weight: 600; }
+  .legal { margin: 12px 4px 0; color: var(--muted); font-size: 12px; line-height: 1.45; }
+
+  .dock {
+    position: fixed;
+    z-index: 10;
+    inset-inline: 0;
+    bottom: 0;
+    background: rgba(5, 5, 5, 0.92);
+    -webkit-backdrop-filter: saturate(140%) blur(16px);
+    backdrop-filter: saturate(140%) blur(16px);
+    border-top: 1px solid var(--line);
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  }
+  .dock.dock-hide { display: none; }
+  .dock-inner { width: min(520px, 100%); margin-inline: auto; display: flex; gap: 8px; }
+  .copy-btn, .ghost-btn {
+    height: 52px;
+    border-radius: 14px;
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .copy-btn {
+    flex: 1;
+    border: 0;
+    background: var(--mint);
+    color: var(--mint-ink);
+  }
+  .copy-btn:disabled { background: #3a2226; color: #a8888e; }
+  .copy-btn.is-done { background: #fff; color: var(--mint); }
+  .ghost-btn {
+    flex: 0 0 auto;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    background: #161616;
+    color: var(--text);
+    font-weight: 650;
+    font-weight: 600;
+  }
+  .copy-btn:active:not(:disabled), .ghost-btn:active, .chip:active, .text-btn:active {
+    transform: scale(0.985);
+  }
+
+  .sheet-back {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    background: rgba(0, 0, 0, 0.58);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .sheet-back[hidden] { display: none; }
+  .sheet {
+    width: min(520px, 100%);
+    max-height: min(86dvh, 720px);
+    overflow: auto;
+    background: #1a1a1a;
+    border-radius: 20px 20px 0 0;
+    padding: 8px 16px calc(16px + env(safe-area-inset-bottom));
+  }
+  .grabber {
+    width: 40px;
+    height: 4px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.18);
+    margin: 6px auto 10px;
+  }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .sheet-head h2 { margin: 0; font-size: 18px; }
+  .sheet-status { min-height: 1.4em; margin: 4px 0 8px; color: #ff5a68; font-size: 14px; }
+  .sheet-status.is-hint { color: var(--muted); }
+  #sheetText {
+    width: 100%;
+    min-height: 240px;
+    max-height: 46dvh;
+    resize: none;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--ink);
+    padding: 12px;
+    font-size: 16px;
+    line-height: 1.5;
+    direction: rtl;
+  }
+  .sheet-actions { display: flex; gap: 8px; margin-top: 10px; }
+  .sheet-actions .ghost-btn { flex: 1; }
+
+
+  .step-row { display: flex; align-items: stretch; gap: 8px; }
+  .step-row .field-box { flex: 1; }
+  .step-btn {
+    flex: 0 0 48px;
+    height: 48px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #1c1c1c;
+    color: var(--text);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .step-btn:active { background: #2a2a2a; transform: scale(0.97); }
+  .chips.wrap { flex-wrap: wrap; overflow: visible; }
+  .chips.wrap .chip { height: 38px; padding: 0 12px; }
+  .seg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 4px;
+    background: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .seg button {
+    min-height: 44px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .seg button[aria-pressed="true"] { background: var(--mint); color: #fff; }
+  .seg small { display: block; font-size: 12px; font-weight: 500; opacity: 0.85; }
+  .other-pitch {
+    margin-top: 8px;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--ink);
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .hint { margin: 6px 2px 0; color: var(--muted); font-size: 12px; line-height: 1.4; }
+  .ask-box {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(189, 4, 35, 0.10);
+    border: 1px solid rgba(189, 4, 35, 0.35);
+  }
+  .ask-box p { margin: 0; font-size: 15px; line-height: 1.5; }
+  .ask-box p + p { margin-top: 6px; color: var(--muted); font-size: 14px; }
+  .amp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .amp { background: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  .amp strong { display: block; font-size: 20px; margin-top: 2px; }
+  .amp span { color: var(--muted); font-size: 12px; font-weight: 600; }
+
+  .dim-row { display: grid; grid-template-columns: 52px 44px minmax(0,1fr) 44px; gap: 8px; align-items: center; }
+  .dim-row + .dim-row { margin-top: 10px; }
+  .dim-row > b { font-size: 15px; font-weight: 600; color: #d7dee5; }
+  .dim-row .step-btn { flex: none; width: 44px; height: 48px; }
+  .sec-label { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: #d7dee5; }
+  .pitch-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 6px; }
+  .pitch-grid .chip { width: 100%; padding: 0; height: 40px; font-size: 14px; }
+  .pitch-grid select.chip { appearance: none; -webkit-appearance: none; text-align: center; text-align-last: center; background: transparent; }
+  .pitch-grid select.chip.on { background: var(--mint); color: #fff; border-color: transparent; }
+  .custom-pitch { margin-top: 8px; }
+  .power-edit { margin-top: 8px; display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+  .power-edit .field-box { min-height: 40px; flex: 0 0 140px; }
+  .power-edit input { padding: 8px 0; font-size: 15px; }
+  .res-sub { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+  .trio { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .trio span { display: block; color: var(--muted); font-size: 12px; font-weight: 600; }
+  .trio strong { display: block; margin-top: 2px; font-size: 19px; font-weight: 700; }
+  .trio small { font-size: 12px; color: var(--muted); font-weight: 500; }
+  .row-split { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .side { text-align: end; color: var(--muted); font-size: 13px; line-height: 1.5; }
+  .side b { color: var(--text); font-size: 15px; }
+
+  .extras-body { padding-bottom: 12px; }
+  .mod-row { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 8px; align-items: center; }
+  .mod-row b { color: var(--muted); }
+  .extra-out { margin: 10px 0 0 !important; color: var(--text) !important; font-size: 15px !important; font-weight: 600; }
+
+  .wa-btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+  .wa-btn.is-off { pointer-events: none; opacity: 0.45; }
+  .fit-btn { margin-top: 10px; width: 100%; min-height: 44px; border-radius: 12px; border: 1px solid rgba(189,4,35,0.6); background: transparent; color: #ff5a68; font-weight: 600; font-size: 15px; }
+  .hist-list { display: flex; flex-direction: column; gap: 6px; padding-bottom: 12px; }
+  .hist-item { text-align: start; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--ink); color: var(--text); font-size: 14px; }
+  .hist-item small { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; direction: ltr; text-align: end; }
+
+  .copy-btn { min-width: 0; }
+  .dock-inner .ghost-btn { padding: 0 12px; font-size: 15px; }
+  .mini { width: 100%; margin-top: 10px; border-collapse: collapse; font-size: 14px; }
+  .mini th { text-align: start; color: var(--muted); font-weight: 600; font-size: 12px; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+  .mini td { padding: 7px 4px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .mini td:first-child { color: var(--muted); }
+  .cmp-table td:not(:first-child) { color: var(--text); font-weight: 600; }
+  .cmp-in { display: grid; grid-template-columns: 24px repeat(3, minmax(0,1fr)); gap: 6px; align-items: center; margin-bottom: 8px; }
+  .cmp-in b { color: var(--mint); }
+  .cmp-in .field-box { min-height: 44px; padding-inline: 8px; }
+  .cmp-in input { font-size: 16px; padding: 8px 0; }
+  .cmp-in .unit { font-size: 12px; padding-inline-start: 4px; }
+  a.fit-btn { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+  a.fit-btn.is-off { pointer-events: none; opacity: 0.45; }
+  .pdf-wrap { background: #1a1a1a; }
+  .pdf-sheet { background: #fff; color: #1a1a1a; border-radius: 12px; padding: 22px 20px; margin: 8px 0 4px; direction: rtl; }
+  .pdf-sheet img { height: 36px; width: auto; display: block; }
+  .pdf-sheet h3 { margin: 16px 0 2px; font-size: 20px; color: #1a1a1a; }
+  .pdf-sheet .pd { margin: 0 0 14px; color: #706F6D; font-size: 13px; }
+  .pdf-sheet table { width: 100%; border-collapse: collapse; }
+  .pdf-sheet .key td { padding: 8px 0; border-bottom: 1px solid #e6e6e6; font-size: 15px; }
+  .pdf-sheet .key td:first-child { color: #706F6D; width: 42%; }
+  .pdf-sheet .key td:last-child { font-weight: 700; }
+  .pdf-sheet .sec { margin-top: 16px; padding-top: 10px; border-top: 3px solid #BD0423; }
+  .pdf-sheet .sec p { margin: 3px 0; font-size: 13px; color: #444; }
+  .pdf-sheet .pnote { margin-top: 16px; font-size: 12px; color: #706F6D; }
+  @media print {
+    @page { size: A4; margin: 14mm; }
+    html, body { background: #fff !important; }
+    body { padding: 0 !important; }
+    body * { visibility: hidden !important; }
+    #pdfView, #pdfView .pdf-wrap { position: static !important; background: #fff !important; max-height: none !important; overflow: visible !important; padding: 0 !important; }
+    #pdfSheet, #pdfSheet * { visibility: visible !important; }
+    #pdfSheet { position: absolute; top: 0; right: 0; left: 0; margin: 0; padding: 0; border-radius: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .no-print { display: none !important; }
+  }
+
+  .dock-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .dock-grid .copy-btn, .dock-grid .ghost-btn { width: 100%; height: 48px; padding: 0 8px; font-size: 16px; }
+  .dock-grid #shareBtn { display: none; }
+  .wa-btn, .wa-green { background: #25D366 !important; color: #08311a !important; border-color: transparent !important; font-weight: 700; }
+  .pdf-btn { background: #F28C28 !important; color: #2b1600 !important; border-color: transparent !important; font-weight: 700; }
+  .dock-grid #textBtn { background: #706F6D !important; color: #fff !important; border-color: transparent !important; font-weight: 700; }
+  .dock-grid #textBtn:disabled { opacity: 0.45; }
+  .pdf-btn:disabled { opacity: 0.45; }
+  body { padding-bottom: calc(176px + env(safe-area-inset-bottom)) !important; }
+  @media print { body { padding: 0 !important; } }
+
+  .mod-row.two { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .file-btn { cursor: pointer; }
+  .sim-stage { margin-top: 10px; border-radius: 12px; overflow: hidden; background: #000; }
+  .sim-stage canvas { display: block; width: 100%; height: auto; touch-action: none; }
+  .sim-ref { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 8px; align-items: center; margin-top: 10px; color: var(--muted); font-size: 14px; }
+  .sim-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .sim-actions .ghost-btn { height: 44px; font-size: 15px; width: 100%; }
+
+  .pdf-actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .pdf-actions .ghost-btn { display: flex; align-items: center; justify-content: center; height: 48px; width: 100%; text-decoration: none; font-weight: 700; }
+
+  .opt-list { padding-bottom: 6px; }
+  .opt { border-top: 1px solid var(--line); }
+  .opt:first-child { border-top: 0; }
+  .opt summary { min-height: 50px; display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; font-weight: 600; font-size: 15px; }
+  .opt summary::-webkit-details-marker { display: none; }
+  .opt summary > span:first-child { flex: 1; }
+  .opt-val { color: var(--muted); font-size: 13px; font-weight: 500; max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .opt-val:empty::before { content: "לא מולא"; opacity: 0.6; }
+  .opt summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg) translateY(-2px); flex: 0 0 auto; }
+  .opt[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+  .opt-body { padding: 2px 0 14px; }
+  .opt-body .chips { margin-top: 8px; }
+
+  .pdf-imgs img { width: 100%; display: block; border-radius: 10px; background: #fff; margin: 4px 0 10px; -webkit-touch-callout: default; }
+  .proj-count:not(:empty) { background: var(--mint); color: #fff; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 700; }
+  .proj-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .proj-row { display: grid; grid-template-columns: minmax(0,0.9fr) minmax(0,1.6fr) 40px; gap: 6px; align-items: center; }
+  .proj-name { min-height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--ink); padding: 0 10px; font-size: 16px; direction: rtl; }
+  .proj-info { min-height: 40px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--muted); font-size: 13px; text-align: start; padding: 0 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; direction: rtl; }
+  .proj-del { min-height: 40px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: #ff5a68; font-size: 20px; }
+
+  .proj-add { margin-top: 10px; width: 100%; min-height: 48px; border: 0; border-radius: 12px; background: var(--mint); color: #fff; font-size: 16px; font-weight: 700; }
+  .proj-add:active { transform: scale(0.985); }
+  .sim-red > summary { color: #ff4d61; }
+  .sim-red > summary::after { border-color: #ff4d61; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    .copy-btn:active, .ghost-btn:active, .chip:active, .text-btn:active { transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="preview-note">
+    <h2>המחשבון לא רץ בתצוגה המקדימה</h2>
+    <p>באייפון, פתיחה מתוך הקבצים מציגה את העמוד בלי להריץ חישובים. ההפעלה כאן חד־פעמית, ואחר כך המחשבון עובד גם בלי אינטרנט.</p>
+    <p>קיצור דרך באפליקציית «קיצורים»:</p>
+    <ol>
+      <li>יוצרים קיצור חדש ומפעילים «הצג בגיליון השיתוף», עם קלט מסוג קובץ.</li>
+      <li>מוסיפים «קידוד Base64» על הקלט מהשיתוף.</li>
+      <li>מוסיפים «כתובת URL» עם <code>data:text/html;base64.</code> צמוד למשתנה של הקידוד, בלי רווח.</li>
+      <li>מוסיפים «פתיחת כתובות URL» ושומרים.</li>
+    </ol>
+    <p class="alt">אחר כך: לחיצה ארוכה על הקובץ, שיתוף, והקיצור. המחשבון נפתח ב־Safari.</p>
+    <p class="alt">אפשר גם לפתוח את הקובץ עם <a href="https://apps.apple.com/app/documents-file-manager/id364901807">Documents של Readdle</a>: לחיצה ארוכה, «פתח באמצעות».</p>
+  </section>
+
+  <header class="top">
+    <img class="logo" alt="VideoPlus" src="data:image/png;base64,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">
+    <div class="title-row">
+      <div>
+        <h1>מחשבון מסך LED</h1>
+      </div>
+      <button type="button" class="text-btn" id="reset">איפוס</button>
+    </div>
+  </header>
+
+  <form id="form" class="card" autocomplete="off">
+    <div class="dim-row">
+      <b>רוחב</b>
+      <button type="button" class="step-btn" data-step="f-width" data-dir="-1" aria-label="להקטין רוחב ב־10 ס״מ">−</button>
+      <span class="field-box">
+        <input id="f-width" inputmode="decimal" enterkeyhint="done" autocomplete="off" autocorrect="off" spellcheck="false" value="4" placeholder="4" aria-label="רוחב במטרים">
+        <span class="unit">מ׳</span>
+      </span>
+      <button type="button" class="step-btn" data-step="f-width" data-dir="1" aria-label="להגדיל רוחב ב־10 ס״מ">+</button>
+    </div>
+    <div class="dim-row">
+      <b>גובה</b>
+      <button type="button" class="step-btn" data-step="f-height" data-dir="-1" aria-label="להקטין גובה ב־10 ס״מ">−</button>
+      <span class="field-box">
+        <input id="f-height" inputmode="decimal" enterkeyhint="done" autocomplete="off" autocorrect="off" spellcheck="false" value="2.25" placeholder="2.25" aria-label="גובה במטרים">
+        <span class="unit">מ׳</span>
+      </span>
+      <button type="button" class="step-btn" data-step="f-height" data-dir="1" aria-label="להגדיל גובה ב־10 ס״מ">+</button>
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="sec-label">פיץ׳</p>
+    <div class="pitch-grid" id="pitchChips">
+      <button type="button" class="chip" data-pitch="3.9">P3.9</button>
+      <button type="button" class="chip" data-pitch="3">P3</button>
+      <button type="button" class="chip" data-pitch="2.9">P2.9</button>
+      <button type="button" class="chip" data-pitch="2.5" aria-pressed="true">P2.5</button>
+      <button type="button" class="chip" data-pitch="2">P2</button>
+      <button type="button" class="chip" data-pitch="1.9">P1.9</button>
+      <button type="button" class="chip" data-pitch="1.86">P1.86</button>
+      <button type="button" class="chip" data-pitch="1.56">P1.56</button>
+      <button type="button" class="chip" data-pitch="1.25">P1.25</button>
+      <button type="button" class="chip" data-pitch="0.9">P0.9</button>
+      <select class="chip" id="otherPitch" aria-label="פיץ׳ אחר">
+        <option value="">אחר</option>
+        <option value="16">P16</option>
+        <option value="10">P10</option>
+        <option value="8">P8</option>
+        <option value="6.67">P6.67</option>
+        <option value="6">P6</option>
+        <option value="5">P5</option>
+        <option value="4.8">P4.8</option>
+        <option value="4">P4</option>
+        <option value="3.33">P3.33</option>
+        <option value="2.6">P2.6</option>
+        <option value="1.8">P1.8</option>
+        <option value="1.53">P1.53</option>
+        <option value="1.5">P1.5</option>
+        <option value="1.2">P1.2</option>
+        <option value="0.78">P0.78</option>
+        <option value="0.7">P0.7</option>
+        <option value="manual">הקלדה…</option>
+      </select>
+    </div>
+    <span class="field-box custom-pitch" id="customPitch" hidden>
+      <input id="f-pitch" inputmode="decimal" enterkeyhint="done" autocomplete="off" autocorrect="off" spellcheck="false" value="2.5" placeholder="2.5" aria-label="פיץ פיקסלים במילימטרים">
+      <span class="unit">מ״מ</span>
+    </span>
+
+    <div class="divider"></div>
+
+    <div class="seg" id="typeSeg">
+      <button type="button" data-type="indoor" aria-pressed="true">אינדור</button>
+      <button type="button" data-type="outdoor" aria-pressed="false">אאוטדור</button>
+    </div>
+    <label class="power-edit">
+      <span>צריכה מרבית</span>
+      <span class="field-box">
+        <input id="f-power" inputmode="decimal" enterkeyhint="done" autocomplete="off" autocorrect="off" spellcheck="false" value="500" placeholder="500" aria-label="צריכת חשמל מרבית בוואט למטר מרובע">
+        <span class="unit" dir="ltr">W/m²</span>
+      </span>
+    </label>
+  </form>
+
+  <p id="warn" class="warn" hidden></p>
+
+  <div class="live" id="results">
+    <div class="stack">
+      <section class="card" aria-label="רזולוציה">
+        <p class="kicker">רזולוציה</p>
+        <p class="hero-num"><bdi class="num" id="resolution" dir="ltr">1,600 × 900</bdi></p>
+        <p class="res-sub" id="pixelLine"></p>
+        <p class="res-sub" id="modLine" hidden></p>
+        <div class="trio">
+          <div><span>יחס</span><strong><bdi class="num" id="aspect" dir="ltr">16:9</bdi></strong></div>
+          <div><span>שטח</span><strong><bdi class="num" id="area" dir="ltr">9</bdi> <small id="areaUnit">מ״ר</small></strong></div>
+          <div><span>מרחק צפייה</span><strong><bdi class="num" id="distance" dir="ltr">3.1</bdi> <small id="distanceUnit">מ׳+</small></strong></div>
+        </div>
+      </section>
+
+      <section class="card power-card" aria-label="חשמל">
+        <div class="row-split">
+          <div>
+            <p class="kicker">הספק מרבי</p>
+            <p class="big"><bdi class="num" id="kw" dir="ltr">4.50</bdi> <span id="kwUnit" style="font-size:18px">קו״ט</span></p>
+          </div>
+          <div class="side" id="ampGrid">
+            <div><b><bdi class="num" id="ampSingle" dir="ltr">—</bdi></b> חד־פאזי</div>
+            <div><b><bdi class="num" id="ampThree" dir="ltr">—</bdi></b> לפאזה</div>
+          </div>
+        </div>
+        <div class="reco">
+          <div class="row-split">
+            <p class="kicker">נקודות חשמל</p>
+            <p class="reco-num" style="margin:0;font-size:34px"><bdi class="num" id="circuitCount" dir="ltr">2</bdi></p>
+          </div>
+          <div class="ask-box" id="askBox">
+            <p class="kicker" style="margin-bottom:4px">לבקש מהחשמלאי</p>
+            <p id="askMain"></p>
+            <p id="askAlt"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card net-card" aria-label="רשת">
+        <div class="row-split">
+          <div>
+            <p class="kicker">נקודות רשת</p>
+            <p class="reco-phrase" id="netBreakdown"></p>
+            <p class="res-sub" id="controller"></p>
+          </div>
+          <p class="reco-num" style="margin:0;font-size:34px"><bdi class="num" id="netCount" dir="ltr">4</bdi></p>
+        </div>
+      </section>
+
+      <section class="card proj-card" aria-label="מסכים בפרויקט">
+        <div class="row-split">
+          <p class="kicker">מסכים בפרויקט</p>
+          <span class="proj-count" id="projCount"></span>
+        </div>
+        <button type="button" class="proj-add" id="projAdd">+ הוספת המסך הזה לפרויקט</button>
+        <div id="projList" class="proj-list"></div>
+
+        <p class="hint" id="projHint"></p>
+        <button type="button" class="text-btn" id="projClear" hidden>ניקוי הרשימה</button>
+      </section>
+    </div>
+
+      <details class="more extras" id="extras">
+        <summary>אופציות נוספות</summary>
+        <div class="extras-body opt-list">
+          <details class="opt">
+            <summary><span>השוואת פיצ׳ים</span><span class="opt-val" id="ov-cmp"></span></summary>
+            <div class="opt-body">
+          <div class="cmp-in">
+            <b>א׳</b>
+            <span class="field-box"><input id="c-a-w" inputmode="decimal" autocomplete="off" placeholder="רוחב" aria-label="אפשרות א רוחב במטרים"><span class="unit">מ׳</span></span>
+            <span class="field-box"><input id="c-a-h" inputmode="decimal" autocomplete="off" placeholder="גובה" aria-label="אפשרות א גובה במטרים"><span class="unit">מ׳</span></span>
+            <span class="field-box"><input id="c-a-p" inputmode="decimal" autocomplete="off" placeholder="פיץ׳" aria-label="אפשרות א פיץ במילימטרים"><span class="unit">P</span></span>
+          </div>
+          <div class="cmp-in">
+            <b>ב׳</b>
+            <span class="field-box"><input id="c-b-w" inputmode="decimal" autocomplete="off" placeholder="רוחב" aria-label="אפשרות ב רוחב במטרים"><span class="unit">מ׳</span></span>
+            <span class="field-box"><input id="c-b-h" inputmode="decimal" autocomplete="off" placeholder="גובה" aria-label="אפשרות ב גובה במטרים"><span class="unit">מ׳</span></span>
+            <span class="field-box"><input id="c-b-p" inputmode="decimal" autocomplete="off" placeholder="פיץ׳" aria-label="אפשרות ב פיץ במילימטרים"><span class="unit">P</span></span>
+          </div>
+          <button type="button" class="fit-btn" id="cmpFill">למלא את א׳ מהמחשבון</button>
+          <table class="mini cmp-table" id="cmpTable" hidden>
+            <thead><tr><th></th><th>א׳</th><th>ב׳</th></tr></thead>
+            <tbody id="cmpBody"></tbody>
+          </table>
+          <p class="hint" id="cmpHint">סוג המסך והמחיר למ״ר נלקחים מהמחשבון למעלה.</p>
+          <a class="fit-btn wa-green is-off" id="cmpWa" href="https://wa.me/" target="_blank" rel="noopener">שיתוף ההשוואה בוואטסאפ</a>
+            </div>
+          </details>
+          <details class="opt">
+            <summary><span>גודל מודול</span><span class="opt-val" id="ov-mod"></span></summary>
+            <div class="opt-body">
+          <div class="mod-row">
+            <span class="field-box">
+              <input id="f-modw" inputmode="decimal" enterkeyhint="done" autocomplete="off" autocorrect="off" spellcheck="false" value="" placeholder="רוחב" aria-label="רוחב מודול בסנטימטרים">
+              <span class="unit">ס״מ</span>
+            </span>
+            <b>×</b>
+            <span class="field-box">
+              <input id="f-modh" inputmode="decimal" enterkeyhint="done" autocomplete="off" autocorrect="off" spellcheck="false" value="" placeholder="גובה" aria-label="גובה מודול בסנטימטרים">
+              <span class="unit">ס״מ</span>
+            </span>
+          </div>
+          <div class="chips">
+            <button type="button" class="chip" data-mod="32016">32×16</button>
+            <button type="button" class="chip" data-mod="16016">16×16</button>
+            <button type="button" class="chip" data-mod="25025">25×25</button>
+            <button type="button" class="chip" data-mod="50050">50×50</button>
+            <button type="button" class="chip" id="modClear">בלי</button>
+          </div>
+          <button type="button" class="fit-btn" id="fit169" hidden>התאם ל־16:9 לפי המודולים</button>
+          <p class="extra-out" id="modResult" hidden></p>
+            </div>
+          </details>
+          <details class="opt">
+            <summary><span>חישוב הפוך</span><span class="opt-val" id="ov-rev"></span></summary>
+            <div class="opt-body">
+          <div class="mod-row">
+            <span class="field-box">
+              <input id="r-w" inputmode="numeric" enterkeyhint="done" autocomplete="off" autocorrect="off" spellcheck="false" value="" placeholder="1920" aria-label="רזולוציה רוחב בפיקסלים">
+              <span class="unit">px</span>
+            </span>
+            <b>×</b>
+            <span class="field-box">
+              <input id="r-h" inputmode="numeric" enterkeyhint="done" autocomplete="off" autocorrect="off" spellcheck="false" value="" placeholder="1080" aria-label="רזולוציה גובה בפיקסלים">
+              <span class="unit">px</span>
+            </span>
+          </div>
+          <div class="chips">
+            <button type="button" class="chip" data-rev="1920x1080">Full HD</button>
+            <button type="button" class="chip" data-rev="3840x2160">4K</button>
+            <button type="button" class="chip" data-rev="1280x720">HD</button>
+          </div>
+          <table class="mini" id="revTable" hidden>
+            <thead><tr><th>פיץ׳</th><th>מידה (מ׳)</th><th>שטח</th></tr></thead>
+            <tbody id="revBody"></tbody>
+          </table>
+            </div>
+          </details>
+        </div>
+      </details>
+
+      <details class="more extras" id="projDetails">
+        <summary>פרטי הפרויקט</summary>
+        <div class="extras-body">
+          <div class="mod-row two">
+            <span class="field-box"><input id="f-client" type="text" enterkeyhint="done" autocomplete="off" spellcheck="false" placeholder="שם לקוח" aria-label="שם לקוח" style="direction:rtl;text-align:right"></span>
+            <span class="field-box"><input id="f-project" type="text" enterkeyhint="done" autocomplete="off" spellcheck="false" placeholder="פרויקט" aria-label="שם פרויקט" style="direction:rtl;text-align:right"></span>
+          </div>
+        </div>
+      </details>
+
+      <details class="more extras" id="priceBox">
+        <summary>מחיר למ״ר</summary>
+        <div class="extras-body">
+          <span class="field-box">
+            <input id="f-price" inputmode="decimal" enterkeyhint="done" autocomplete="off" autocorrect="off" spellcheck="false" value="" placeholder="מחיר" aria-label="מחיר למטר מרובע">
+            <span class="unit">למ״ר</span>
+          </span>
+          <p class="extra-out" id="priceResult" hidden></p>
+        </div>
+      </details>
+
+    <details class="more extras sim-red" id="sim">
+      <summary>הדמיה על הקיר</summary>
+      <div class="extras-body">
+        <label class="fit-btn file-btn">
+          <input type="file" id="simFile" accept="image/*" hidden>
+          <span>צילום או בחירת תמונה של הקיר</span>
+        </label>
+        <p class="hint" id="simHint">התמונה נשארת במכשיר ולא עולה לשום מקום.</p>
+        <div class="sim-stage" id="simStage" hidden>
+          <canvas id="simCanvas"></canvas>
+        </div>
+        <div class="sim-ref" id="simRef" hidden>
+          <span>האורך בין הנקודות</span>
+          <span class="field-box"><input id="simLen" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="למשל 3" aria-label="האורך בין שתי הנקודות במטרים"><span class="unit">מ׳</span></span>
+        </div>
+        <div class="sim-actions" id="simActions" hidden>
+          <button type="button" class="ghost-btn" id="simReset">סימון מחדש</button>
+          <button type="button" class="ghost-btn pdf-btn" id="simSave">שמירת התמונה</button>
+        </div>
+      </div>
+    </details>
+
+    <details class="more">
+      <summary>איך זה מחושב</summary>
+      <div>
+        <p><b>רזולוציה:</b> מידה במ״מ חלקי הפיץ׳.</p>
+        <p><b>מרחק צפייה:</b> הפיץ׳ כפול 1.25, במטרים.</p>
+        <p><b>צריכה:</b> אינדור 500 W/m², אאוטדור 800 W/m². אם יש מפרט, מקלידים את המספר שלו.</p>
+        <p><b>חשמל:</b> נקודת 16A נושאת עד כ־2.9 קו״ט (80% מ־230V×16A). מ־3 נקודות ומעלה מומלץ תלת־פאזי.</p>
+        <p><b>רשת:</b> כבל לכל 650 אלף פיקסלים, ועוד ספייר.</p>
+        <p><b>בקר:</b> לפי מספר היציאות בלי הספייר. יציאה אחת TB20 Plus, שתיים TB40, עד 4 TB60. מעל 4 מתאימים לפי הצורך.</p>
+        <p><b>גודל מודול:</b> אם בוחרים, המידה מתעגלת למספר המודולים הקרוב, וכל החישובים לפי המידה הזאת.</p>
+        <p><b>מחיר:</b> מחיר למ״ר כפול השטח. מע״מ 18%.</p>
+        <p><b>16:9:</b> מחפש את מספר המודולים הקרוב לרוחב שלך שנותן יחס 16:9 (עד 2% סטייה), וממלא את הרוחב והגובה.</p>
+        <p><b>חישוב הפוך:</b> רזולוציה כפול הפיץ׳ נותן את המידה. למשל 1920 × P2.5 = 4.8 מ׳.</p>
+        <p><b>הדמיה:</b> מסמנים שתי נקודות בתמונה שהמרחק ביניהן ידוע (למשל רוחב הקיר), מקלידים את המרחק, והמסך מצויר בקנה מידה. גוררים כדי להזיז.</p>
+        <p><b>חישובים אחרונים:</b> 5 החישובים האחרונים נשמרים רק במכשיר הזה.</p>
+      </div>
+    </details>
+
+    <details class="more" id="history" hidden>
+      <summary>חישובים אחרונים</summary>
+      <div class="hist-list" id="histList"></div>
+    </details>
+    <p class="legal">הערכה לתכנון ראשוני. את החשמל מחבר חשמלאי מוסמך.</p>
+  </div>
+</div>
+
+<div class="dock live" id="dock">
+  <div class="dock-inner dock-grid">
+    <button type="button" class="copy-btn" id="copyBtn" disabled>העתק תוצאות</button>
+    <button type="button" class="ghost-btn" id="textBtn" disabled>הצג</button>
+    <a class="ghost-btn wa-btn" id="waBtn" href="https://wa.me/" target="_blank" rel="noopener">וואטסאפ</a>
+    <button type="button" class="ghost-btn pdf-btn" id="pdfBtn" disabled>שליחת PDF</button>
+    <button type="button" class="ghost-btn" id="shareBtn" hidden>שתף</button>
+  </div>
+</div>
+
+<div class="sheet-back" id="simView" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="תמונת ההדמיה">
+    <div class="sheet-head">
+      <h2>תמונת ההדמיה</h2>
+      <button type="button" class="text-btn" id="simViewClose">סגור</button>
+    </div>
+    <p class="sheet-status is-hint">לחיצה ארוכה על התמונה, ואז «שמירה בתמונות» או שיתוף.</p>
+    <img id="simOut" alt="הדמיית המסך על הקיר" style="width:100%;border-radius:12px;display:block">
+    <div class="pdf-actions" style="margin-top:10px">
+      <button type="button" class="ghost-btn wa-btn" id="simShare" hidden>שיתוף</button>
+      <a class="ghost-btn pdf-btn" id="simDl" href="#" download="VideoPlus-sim.jpg">שמירת התמונה</a>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-back" id="pdfView" hidden>
+  <div class="sheet pdf-wrap" role="dialog" aria-modal="true" aria-label="סיכום PDF">
+    <div class="sheet-head">
+      <h2>סיכום ללקוח</h2>
+      <button type="button" class="text-btn" id="pdfClose">סגור</button>
+    </div>
+    <p class="sheet-status is-hint">לשליחה בוואטסאפ: לחיצה ארוכה על הדף, ואז «שיתוף».</p>
+    <div id="pdfImgs" class="pdf-imgs"></div>
+    <div class="pdf-actions">
+      <button type="button" class="ghost-btn wa-btn" id="pdfShare" hidden>שליחת קובץ PDF</button>
+      <a class="ghost-btn pdf-btn" id="pdfDl" href="#" download="VideoPlus.pdf" hidden>הורדת PDF</a>
+      <a class="ghost-btn" id="pdfOpen" href="#" target="_blank" rel="noopener">פתיחה כ־PDF</a>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-back" id="sheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="grabber" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="sheetTitle">התוצאות</h2>
+      <button type="button" class="text-btn" id="sheetClose">סגור</button>
+    </div>
+    <p class="sheet-status" id="sheetStatus"></p>
+    <textarea id="sheetText" readonly spellcheck="false" aria-label="טקסט התוצאות להעתקה"></textarea>
+    <div class="sheet-actions">
+      <button type="button" class="ghost-btn" id="sheetShare" hidden>שתף</button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  /*CALC-START*/
+  var CFG = {
+    volts: 230,
+    amps: 16,
+    continuous: 0.8,
+    pixelsPerLine: 650000,
+    videoAverage: 1 / 3,
+    viewFactor: 1.25,
+    vat: 0.18,
+    typePower: { indoor: 500, outdoor: 800 },
+    breakers: [16, 20, 25, 32, 40, 50, 63, 80, 100, 125]
+  };
+  var MAX_W = CFG.volts * CFG.amps;
+  var SAFE_W = Math.round(MAX_W * CFG.continuous);
+  var LRM = "\u200E";
+  var STANDARDS = [
+    [1, 1, "1:1"], [5, 4, "5:4"], [4, 3, "4:3"], [3, 2, "3:2"],
+    [16, 10, "16:10"], [16, 9, "16:9"], [1.85, 1, "1.85:1"], [2, 1, "2:1"],
+    [2.35, 1, "2.35:1"], [2.39, 1, "2.39:1"], [21, 9, "21:9"], [32, 9, "32:9"],
+    [9, 16, "9:16"], [3, 4, "3:4"], [4, 5, "4:5"], [1, 2, "1:2"]
+  ];
+
+  function parseNum(raw) {
+    if (typeof raw !== "string") return NaN;
+    var cleaned = raw.trim().replace(/\s+/g, "").replace(/[,٫]/g, ".");
+    if (!/^(\d+(\.\d*)?|\.\d+)$/.test(cleaned)) return NaN;
+    var n = Number(cleaned);
+    return Number.isFinite(n) ? n : NaN;
+  }
+
+  var FMT = {};
+  function fmt(min, max) {
+    var k = min + ":" + max;
+    return FMT[k] || (FMT[k] = new Intl.NumberFormat("he-IL", { maximumFractionDigits: max, minimumFractionDigits: min }));
+  }
+  function formatNum(n, digits) { return fmt(0, digits).format(n); }
+  function formatFixed(n, digits) { return fmt(digits, digits).format(n); }
+  function ltr(value) { return LRM + value + LRM; }
+
+  function gcd(a, b) {
+    a = Math.abs(a); b = Math.abs(b);
+    while (b) { var t = b; b = a % b; a = t; }
+    return a || 1;
+  }
+
+  function aspectOf(w, h) {
+    var ratio = w / h;
+    var best = null, bestErr = Infinity;
+    for (var i = 0; i < STANDARDS.length; i++) {
+      var v = STANDARDS[i][0] / STANDARDS[i][1];
+      var err = Math.abs(ratio - v) / v;
+      if (err < bestErr) { bestErr = err; best = STANDARDS[i][2]; }
+    }
+    var decimal = formatNum(ratio, 2) + ":1";
+    if (best && bestErr <= 0.02) return { main: best, sub: decimal === best ? "" : decimal };
+    var g = gcd(w, h), sw = w / g, sh = h / g;
+    if (sw <= 40 && sh <= 40) {
+      var simple = sw + ":" + sh;
+      return { main: simple, sub: simple === decimal ? "" : decimal };
+    }
+    return { main: decimal, sub: "" };
+  }
+
+  function circuitWords(n) {
+    var tag = ltr("16A");
+    if (n === 1) return "נקודת " + tag + " ייעודית אחת";
+    if (n === 2) return "שתי נקודות " + tag + " ייעודיות";
+    return ltr(n) + " נקודות " + tag + " ייעודיות";
+  }
+
+  function breakerFor(amps) {
+    for (var i = 0; i < CFG.breakers.length; i++) {
+      if (amps <= CFG.breakers[i] * CFG.continuous + 1e-9) return CFG.breakers[i];
+    }
+    return 0;
+  }
+
+  function splitPhases(n) {
+    var base = Math.floor(n / 3), rest = n % 3;
+    return [base + (rest > 0 ? 1 : 0), base + (rest > 1 ? 1 : 0), base];
+  }
+
+  function electricPlan(watts) {
+    var circuits = watts <= 0 ? 0 : Math.ceil(watts / SAFE_W - 1e-9);
+    var ampSingle = watts / CFG.volts;
+    var ampPhase = watts / (3 * CFG.volts);
+    var breaker3 = breakerFor(ampPhase);
+    var plan = { circuits: circuits, ampSingle: ampSingle, ampPhase: ampPhase, breaker3: breaker3, threePhase: circuits >= 3 };
+    if (circuits === 0) {
+      plan.askMain = "";
+      plan.askAlt = "";
+      return plan;
+    }
+    if (circuits === 1) {
+      plan.askMain = "נקודה ייעודית אחת של " + ltr("16A") + ", על מעגל נפרד בלוח.";
+      plan.askAlt = "בלי תלת־פאזי.";
+    } else if (circuits === 2) {
+      plan.askMain = "שתי נקודות ייעודיות של " + ltr("16A") + ", כל אחת על מעגל נפרד.";
+      plan.askAlt = "תלת־פאזי לא חובה. אם יש, כל נקודה על פאזה אחרת.";
+    } else {
+      var ph = splitPhases(circuits);
+      var split = ph.filter(function (x) { return x > 0; }).join("/");
+      plan.askMain = "הזנה תלת־פאזית של " + ltr("3×" + breaker3 + "A") + ", עם " + ltr(circuits) + " מעגלים של " + ltr("16A") + " מחולקים בין הפאזות (" + ltr(split) + ").";
+      plan.askAlt = ampSingle > 40
+        ? "בעומס כזה צריך תלת־פאזי. בחד־פאזי זה כ־" + ltr(formatNum(Math.ceil(ampSingle), 0) + "A") + ", והזנה חד־פאזית רגילה מגיעה בדרך כלל עד " + ltr("40A") + "."
+        : "בלי תלת־פאזי: " + ltr(circuits) + " מעגלים חד־פאזיים של " + ltr("16A") + ", ובסך הכול כ־" + ltr(formatNum(Math.ceil(ampSingle), 0) + "A") + " מהלוח הראשי.";
+    }
+    return plan;
+  }
+
+  function calc(input) {
+    var width = input.width, height = input.height, pitch = input.pitch, wm2 = input.wm2;
+    var widthOk = width > 0, heightOk = height > 0, pitchOk = pitch > 0;
+    var powerOk = Number.isFinite(wm2) && wm2 >= 0;
+    var warnings = [];
+    if (widthOk && heightOk && pitchOk) {
+      if (pitch >= 20) warnings.push("פיץ׳ גבוה, מתאים בדרך כלל לשלט חוץ. שווה לוודא שהערך במ״מ.");
+      else if (pitch < 0.5) warnings.push("פיץ׳ עדין מאוד. שווה לוודא שהערך במ״מ.");
+      if (width > 30 || height > 20) warnings.push("מידה גדולה. שווה לוודא שהערכים במטרים.");
+    }
+    var mod = null;
+    if (input.modW > 0 && input.modH > 0 && widthOk && heightOk && pitchOk) {
+      var cols = Math.max(1, Math.round((width * 100) / input.modW));
+      var rows = Math.max(1, Math.round((height * 100) / input.modH));
+      var perW = (input.modW * 10) / pitch, perH = (input.modH * 10) / pitch;
+      mod = {
+        cols: cols, rows: rows, count: cols * rows,
+        w: (cols * input.modW) / 100, h: (rows * input.modH) / 100,
+        pxPerW: Math.round(perW), pxPerH: Math.round(perH),
+        mismatch: Math.abs(perW - Math.round(perW)) > 0.05 || Math.abs(perH - Math.round(perH)) > 0.05,
+        inW: width, inH: height
+      };
+      if (mod.mismatch) warnings.push("גודל המודול לא מתחלק יפה בפיץ׳ הזה. שווה לבדוק את הפיץ׳ או את גודל המודול.");
+      width = mod.w; height = mod.h;
+    }
+    var pxW = pitchOk && widthOk ? (mod ? mod.cols * mod.pxPerW : Math.round((width * 1000) / pitch)) : 0;
+    var pxH = pitchOk && heightOk ? (mod ? mod.rows * mod.pxPerH : Math.round((height * 1000) / pitch)) : 0;
+    var ok = widthOk && heightOk && pitchOk && pxW >= 1 && pxH >= 1;
+    if (widthOk && heightOk && pitchOk && !ok) warnings.push("המידה קטנה מפיקסל שלם בפיץ׳ הזה.");
+    var r = { ok: ok, powerOk: powerOk, warnings: warnings };
+    if (!ok) return r;
+
+    var total = pxW * pxH;
+    var screenArea = width * height;
+    var ratio = aspectOf(pxW, pxH);
+    var dataLines = Math.max(1, Math.ceil(total / CFG.pixelsPerLine));
+
+    r.width = width; r.height = height; r.pitch = pitch;
+    r.pxW = pxW; r.pxH = pxH; r.total = total;
+    r.ppm2 = Math.pow(1000 / pitch, 2);
+    r.area = screenArea;
+    r.aspectMain = ratio.main; r.aspectSub = ratio.sub;
+    r.viewRec = pitch * CFG.viewFactor;
+    r.viewMin = pitch;
+    r.dataLines = dataLines;
+    r.netCount = dataLines + 1;
+    r.controller = dataLines === 1 ? "NovaStar TB20 Plus" : dataLines === 2 ? "NovaStar TB40" : dataLines <= 4 ? "NovaStar TB60" : "";
+    r.mod = mod;
+    if (input.price > 0) {
+      r.price = input.price;
+      r.priceTotal = input.price * screenArea;
+      r.priceVat = r.priceTotal * (1 + CFG.vat);
+    }
+
+    if (powerOk) {
+      var watts = screenArea * wm2;
+      var plan = electricPlan(watts);
+      r.wm2 = wm2;
+      r.watts = watts;
+      r.avgWatts = watts * CFG.videoAverage;
+      r.plan = plan;
+      r.pct = plan.circuits > 0 ? Math.round((watts / (plan.circuits * SAFE_W)) * 100) : 0;
+    }
+    return r;
+  }
+  function fit169(width, modW, modH) {
+    var target = 16 / 9;
+    var c0 = Math.max(1, Math.round((width * 100) / modW));
+    var best = null;
+    for (var c = Math.max(1, c0 - 4); c <= c0 + 4; c++) {
+      var exact = (c * modW * 9) / (16 * modH);
+      var tries = [Math.floor(exact), Math.ceil(exact)];
+      for (var t = 0; t < 2; t++) {
+        var rr = Math.max(1, tries[t]);
+        var err = Math.abs((c * modW) / (rr * modH) - target) / target;
+        var cand = { cols: c, rows: rr, err: err, dist: Math.abs(c - c0) };
+        if (!best) { best = cand; continue; }
+        var candOk = cand.err <= 0.02, bestOk = best.err <= 0.02;
+        if (candOk && !bestOk) best = cand;
+        else if (candOk === bestOk) {
+          if (candOk ? (cand.dist < best.dist || (cand.dist === best.dist && cand.err < best.err)) : cand.err < best.err) best = cand;
+        }
+      }
+    }
+    best.w = (best.cols * modW) / 100;
+    best.h = (best.rows * modH) / 100;
+    return best;
+  }
+  var MAIN_PITCHES = [3.9, 3, 2.9, 2.5, 2, 1.9, 1.86, 1.56, 1.25, 0.9];
+  function reverseCalc(pxW, pxH) {
+    return MAIN_PITCHES.map(function (p) {
+      var w = (pxW * p) / 1000, h = (pxH * p) / 1000;
+      return { pitch: p, w: w, h: h, area: w * h };
+    });
+  }
+  function pdfFromJpegs(pages) {
+    var pageW = 595.28, pageH = 841.89;
+    var enc = function (str) { var a = new Uint8Array(str.length); for (var i = 0; i < str.length; i++) a[i] = str.charCodeAt(i) & 255; return a; };
+    var chunks = [], offsets = [], len = 0;
+    var push = function (u8) { chunks.push(u8); len += u8.length; };
+    var obj = function (n, body) { offsets[n] = len; push(enc(n + " 0 obj\n")); body.forEach(push); push(enc("\nendobj\n")); };
+    var n = pages.length, kids = [];
+    for (var k = 0; k < n; k++) kids.push((3 + k * 3) + " 0 R");
+    push(enc("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n"));
+    obj(1, [enc("<< /Type /Catalog /Pages 2 0 R >>")]);
+    obj(2, [enc("<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + n + " >>")]);
+    pages.forEach(function (pg, k) {
+      var pn = 3 + k * 3, cn = pn + 1, im = pn + 2;
+      obj(pn, [enc("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] /Resources << /XObject << /Im0 " + im + " 0 R >> >> /Contents " + cn + " 0 R >>")]);
+      var content = "q " + pageW + " 0 0 " + pageH + " 0 0 cm /Im0 Do Q";
+      obj(cn, [enc("<< /Length " + content.length + " >>\nstream\n" + content + "\nendstream")]);
+      obj(im, [enc("<< /Type /XObject /Subtype /Image /Width " + pg.w + " /Height " + pg.h + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + pg.jpg.length + " >>\nstream\n"), pg.jpg, enc("\nendstream")]);
+    });
+    var total = 3 + n * 3;
+    var xref = len;
+    var x = "xref\n0 " + total + "\n0000000000 65535 f \n";
+    for (var m = 1; m < total; m++) x += ("0000000000" + offsets[m]).slice(-10) + " 00000 n \n";
+    x += "trailer\n<< /Size " + total + " /Root 1 0 R >>\nstartxref\n" + xref + "\n%%EOF\n";
+    push(enc(x));
+    var out = new Uint8Array(len), pos = 0;
+    chunks.forEach(function (c) { out.set(c, pos); pos += c.length; });
+    return out;
+  }
+  function pdfFromJpeg(jpg, w, h) { return pdfFromJpegs([{ jpg: jpg, w: w, h: h }]); }
+  /*CALC-END*/
+
+  if (typeof document === "undefined") {
+    if (typeof module !== "undefined") module.exports = { pdfFromJpegs: pdfFromJpegs, pdfFromJpeg: pdfFromJpeg, reverseCalc: reverseCalc, fit169: fit169, calc: calc, parseNum: parseNum, electricPlan: electricPlan, aspectOf: aspectOf };
+    return;
+  }
+
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $("form");
+  var fWidth = $("f-width"), fHeight = $("f-height"), fPitch = $("f-pitch"), fPower = $("f-power");
+  var warn = $("warn");
+  var copyBtn = $("copyBtn"), textBtn = $("textBtn"), shareBtn = $("shareBtn"), dock = $("dock");
+  var sheet = $("sheet"), sheetText = $("sheetText"), sheetStatus = $("sheetStatus"), sheetClose = $("sheetClose"), sheetShare = $("sheetShare");
+  var otherPitch = $("otherPitch");
+  var fModW = $("f-modw"), fModH = $("f-modh"), fPrice = $("f-price");
+  var waBtn = $("waBtn");
+  var fClient = $("f-client"), fProject = $("f-project");
+  function clientLine() {
+    var c = fClient.value.trim(), p = fProject.value.trim();
+    var parts = [];
+    if (c) parts.push("לקוח: " + c);
+    if (p) parts.push("פרויקט: " + p);
+    return parts.join(" · ");
+  }
+  var pdfBtn = $("pdfBtn"), pdfView = $("pdfView");
+  var lastInput = null;
+  var state = { ok: false, summary: "" };
+  var scrollY = 0, copyTimer = 0, sheetReturn = null;
+  var screenType = "indoor";
+
+  function text(id, value) { var el = $(id); if (el) el.textContent = value; }
+
+  function markField(input, bad) {
+    var box = input.closest(".field-box");
+    box.classList.toggle("bad", bad);
+    input.setAttribute("aria-invalid", bad ? "true" : "false");
+  }
+
+  function pressChips(selector, attr, value) {
+    var nodes = document.querySelectorAll(selector);
+    var any = false;
+    for (var i = 0; i < nodes.length; i++) {
+      var n = parseNum(nodes[i].getAttribute(attr));
+      var on = Number.isFinite(value) && Math.abs(n - value) < 0.001;
+      if (on) any = true;
+      nodes[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    return any;
+  }
+
+  function syncTypeSeg() {
+    var wm2 = parseNum(fPower.value);
+    var match = null;
+    for (var k in CFG.typePower) if (Math.abs(CFG.typePower[k] - wm2) < 0.001) match = k;
+    if (match) screenType = match;
+    var btns = document.querySelectorAll("#typeSeg [data-type]");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute("aria-pressed", match && btns[i].getAttribute("data-type") === match ? "true" : "false");
+    }
+  }
+
+  function summaryOf(r, wa) {
+    var strip = function (t) { return wa ? String(t).replace(/\u200E/g, "") : t; };
+    var B = function (t) { return wa ? "*" + strip(t) + "*" : t; };
+    var main = [];
+    var extra = [];
+    var dims = ltr(formatNum(r.width, 2) + " × " + formatNum(r.height, 2)) + " מ׳";
+    main.push(B("מידות: " + dims));
+    main.push(B("פיץ׳: " + ltr("P" + formatNum(r.pitch, 2))));
+    main.push(B("שטח: " + ltr(formatNum(r.area, 2)) + " מ״ר"));
+    main.push(B("רזולוציה: " + ltr(formatNum(r.pxW, 0) + " × " + formatNum(r.pxH, 0))));
+    main.push(B("יחס תמונה: " + ltr(r.aspectMain)));
+    if (r.powerOk) {
+      main.push(B("סוג מסך: " + (Number(r.wm2) === 800 ? "אאוטדור" : Number(r.wm2) === 500 ? "אינדור" : ltr(formatNum(r.wm2, 0)) + " W/m²")));
+      if (r.plan.circuits > 0) main.push(B("נקודות חשמל לחשמלאי: " + r.plan.askMain));
+    }
+    main.push(B("נקודות רשת: " + ltr(r.netCount) + " (" + ltr(r.dataLines) + " + ספייר)"));
+
+    if (r.mod) extra.push("מודולים: " + ltr(r.mod.cols + "×" + r.mod.rows) + " = " + ltr(formatNum(r.mod.count, 0)) + " (מידה לפי מודולים)");
+    extra.push("פיקסלים: " + ltr(formatNum(r.total, 0)));
+    extra.push("מרחק צפייה: " + ltr(formatNum(r.viewRec, 1)) + " מ׳ ומעלה");
+    if (r.powerOk) {
+      extra.push("הספק מרבי: " + ltr(formatFixed(r.watts / 1000, 2)) + " קו״ט (" + ltr(formatNum(r.wm2, 0)) + " W/m²)");
+      extra.push("זרם: " + ltr(formatNum(r.plan.ampSingle, 1) + "A") + " חד־פאזי, " + ltr(formatNum(r.plan.ampPhase, 1) + "A") + " לפאזה");
+      if (r.plan.circuits > 0 && r.plan.askAlt) extra.push(r.plan.askAlt);
+    }
+    extra.push("בקר: " + (r.controller ? ltr(r.controller) : "מעל 4 יציאות, להתאים לפי הצורך"));
+    if (r.price > 0) extra.push("מחיר: " + ltr(formatNum(Math.round(r.priceTotal), 0)) + " לפני מע״מ, " + ltr(formatNum(Math.round(r.priceVat), 0)) + " כולל מע״מ");
+
+    var cl = clientLine();
+    var lines = [B("מסך LED · VideoPlus")].concat(cl ? [B(cl)] : [], [""], main, ["", "פרטים נוספים:"], extra.map(function (t) { return strip(t); }), ["", "הערכה לתכנון ראשוני."]);
+    return lines.join("\n");
+  }
+
+  function dashAll() {
+    text("resolution", "—");
+    text("pixelLine", "מזינים רוחב, גובה ופיץ׳ גדולים מאפס.");
+    text("aspect", "—");
+    text("area", "—"); $("areaUnit").hidden = true;
+    text("distance", "—"); $("distanceUnit").hidden = true;
+    dashPower();
+    text("netCount", "—"); text("netBreakdown", ""); text("controller", "");
+  }
+
+  function dashPower() {
+    text("kw", "—"); $("kwUnit").hidden = true;
+    $("ampGrid").hidden = true;
+    text("circuitCount", "—");
+    $("askBox").hidden = true;
+  }
+
+  var manualPitch = false;
+  function syncPitchUi(pitch) {
+    var onChip = pressChips("[data-pitch]", "data-pitch", pitch);
+    otherPitch.value = "";
+    if (!onChip && pitch > 0) {
+      for (var i = 0; i < otherPitch.options.length; i++) {
+        var o = otherPitch.options[i];
+        if (o.value && o.value !== "manual" && Math.abs(parseNum(o.value) - pitch) < 0.001) otherPitch.value = o.value;
+      }
+    }
+    if (!onChip && !otherPitch.value) manualPitch = true;
+    otherPitch.classList.toggle("on", !onChip);
+    if (manualPitch && !otherPitch.value) otherPitch.value = "manual";
+    $("customPitch").hidden = !manualPitch;
+  }
+
+  function render() {
+    renderCore();
+    refreshSend();
+    if (sim.img) drawSim(); else simHint();
+  }
+  function renderCore() {
+    var input = {
+      width: parseNum(fWidth.value),
+      height: parseNum(fHeight.value),
+      pitch: parseNum(fPitch.value),
+      wm2: fPower.value.trim() === "" ? NaN : parseNum(fPower.value),
+      modW: parseNum(fModW.value),
+      modH: parseNum(fModH.value),
+      price: parseNum(fPrice.value)
+    };
+    markField(fWidth, fWidth.value.trim() !== "" && !(input.width > 0));
+    markField(fHeight, fHeight.value.trim() !== "" && !(input.height > 0));
+    markField(fPitch, fPitch.value.trim() !== "" && !(input.pitch > 0));
+    markField(fPower, fPower.value.trim() !== "" && !(input.wm2 >= 0));
+    markField(fModW, fModW.value.trim() !== "" && !(input.modW > 0));
+    markField(fModH, fModH.value.trim() !== "" && !(input.modH > 0));
+    markField(fPrice, fPrice.value.trim() !== "" && !(input.price >= 0));
+    pressChips("[data-mod]", "data-mod", input.modW > 0 && input.modH > 0 ? input.modW * 1000 + input.modH : NaN);
+    $("fit169").hidden = !(input.modW > 0 && input.modH > 0);
+    text("ov-client", clientLine().replace("לקוח: ", "").replace("פרויקט: ", ""));
+    text("ov-mod", input.modW > 0 && input.modH > 0 ? ltr(formatNum(input.modW, 1) + "×" + formatNum(input.modH, 1)) + " ס״מ" : "");
+    text("ov-price", input.price > 0 ? ltr(formatNum(input.price, 0)) + " למ״ר" : "");
+    syncPitchUi(input.pitch);
+    syncTypeSeg();
+
+    var r = calc(input);
+    state = r;
+    warn.hidden = r.warnings.length === 0;
+    warn.textContent = r.warnings.join("\n");
+    lastInput = input;
+    renderReverse();
+    renderCompare(input);
+    copyBtn.disabled = !r.ok; textBtn.disabled = !r.ok; shareBtn.disabled = !r.ok; pdfBtn.disabled = !r.ok;
+    waBtn.classList.toggle("is-off", !r.ok);
+    if (!r.ok) { dashAll(); return; }
+    r.summary = summaryOf(r);
+
+    text("resolution", formatNum(r.pxW, 0) + " × " + formatNum(r.pxH, 0));
+    text("pixelLine", ltr(formatNum(r.total, 0)) + " פיקסלים");
+    $("modLine").hidden = !r.mod;
+    $("modResult").hidden = !r.mod;
+    if (r.mod) {
+      var mline = "לפי " + ltr(r.mod.cols + "×" + r.mod.rows) + " מודולים (" + ltr(formatNum(r.mod.count, 0)) + "): " + ltr(formatNum(r.mod.w, 2) + "×" + formatNum(r.mod.h, 2)) + " מ׳";
+      text("modLine", mline);
+      text("modResult", mline + ", במקום " + ltr(formatNum(r.mod.inW, 2) + "×" + formatNum(r.mod.inH, 2)) + ". כל החישובים לפי המידה הזאת.");
+    }
+    $("priceResult").hidden = !(r.price > 0);
+    waBtn.href = "https://wa.me/?text=" + encodeURIComponent(summaryOf(r, true));
+    scheduleSave(input);
+    if (r.price > 0) {
+      text("priceResult", "סה״כ " + ltr(formatNum(Math.round(r.priceTotal), 0)) + " לפני מע״מ · " + ltr(formatNum(Math.round(r.priceVat), 0)) + " כולל מע״מ");
+    }
+    text("aspect", r.aspectMain);
+    text("area", formatNum(r.area, 2)); $("areaUnit").hidden = false;
+    text("distance", formatNum(r.viewRec, 1)); $("distanceUnit").hidden = false;
+    text("netCount", String(r.netCount));
+    text("netBreakdown", (r.dataLines === 1 ? "כבל אחד" : ltr(r.dataLines) + " כבלים") + " + ספייר");
+    text("controller", r.controller ? "בקר: " + ltr(r.controller) : "מעל 4 יציאות: אריה יתאים בקר לפי הצורך");
+
+    if (!r.powerOk) { dashPower(); return; }
+
+    var p = r.plan;
+    text("kw", formatFixed(r.watts / 1000, 2)); $("kwUnit").hidden = false;
+    $("ampGrid").hidden = false;
+    text("ampSingle", formatNum(p.ampSingle, 1) + "A");
+    text("ampThree", formatNum(p.ampPhase, 1) + "A");
+    text("circuitCount", String(p.circuits));
+    $("askBox").hidden = p.circuits === 0;
+    text("askMain", p.askMain);
+    text("askAlt", p.askAlt);
+  }
+
+  function roundStep(v) { return Math.round(v * 1000) / 1000; }
+
+  var PKEY = "vp-led-project";
+  var project = [];
+  try { project = JSON.parse(localStorage.getItem(PKEY) || "[]"); if (!Array.isArray(project)) project = []; } catch (err) { project = []; }
+  function saveProject() { try { localStorage.setItem(PKEY, JSON.stringify(project)); } catch (err) {} }
+  function calcSnap(x) {
+    return calc({ width: parseNum(x.w), height: parseNum(x.h), pitch: parseNum(x.p), wm2: x.pw === "" ? NaN : parseNum(x.pw), modW: parseNum(x.mw || ""), modH: parseNum(x.mh || ""), price: parseNum(x.pr || "") });
+  }
+  function projectItems() {
+    return project.map(function (x, i) { return { name: x.name || ("מסך " + (i + 1)), r: calcSnap(x), snap: x }; }).filter(function (it) { return it.r.ok; });
+  }
+  function drawProject() {
+    var list = $("projList");
+    list.textContent = "";
+    project.forEach(function (x, i) {
+      var r = calcSnap(x);
+      var row = document.createElement("div"); row.className = "proj-row";
+      var name = document.createElement("input");
+      name.type = "text"; name.value = x.name || ""; name.placeholder = "מסך " + (i + 1);
+      name.setAttribute("aria-label", "שם מסך " + (i + 1)); name.className = "proj-name";
+      name.addEventListener("input", function () { project[i].name = name.value; saveProject(); refreshSend(); });
+      var info = document.createElement("button"); info.type = "button"; info.className = "proj-info";
+      info.textContent = r.ok ? (formatNum(r.width, 2) + "×" + formatNum(r.height, 2) + " מ׳ · P" + formatNum(r.pitch, 2) + " · " + formatNum(r.pxW, 0) + "×" + formatNum(r.pxH, 0)) : "—";
+      info.title = "לטעון למחשבון";
+      info.addEventListener("click", function () {
+        fWidth.value = x.w; fHeight.value = x.h; fPitch.value = x.p; fPower.value = x.pw;
+        fModW.value = x.mw || ""; fModH.value = x.mh || ""; fPrice.value = x.pr || "";
+        manualPitch = false; render(); window.scrollTo(0, 0);
+      });
+      var del = document.createElement("button"); del.type = "button"; del.className = "proj-del"; del.textContent = "×";
+      del.setAttribute("aria-label", "להסיר את מסך " + (i + 1));
+      del.addEventListener("click", function () { project.splice(i, 1); saveProject(); drawProject(); refreshSend(); });
+      row.appendChild(name); row.appendChild(info); row.appendChild(del);
+      list.appendChild(row);
+    });
+    var n = project.length;
+    text("projCount", n ? String(n) : "");
+    $("projClear").hidden = n === 0;
+    text("projHint", n ? "הוואטסאפ, ההעתקה וה־PDF שולחים עכשיו את כל " + n + " המסכים ברשימה. לחיצה על מסך טוענת אותו למחשבון." : "יש כמה מסכים באותו פרויקט? מוסיפים כל מסך לרשימה, ושולחים את כולם ביחד.");
+  }
+  function projectText(wa) {
+    var items = projectItems();
+    var B = function (t) { return wa ? "*" + t + "*" : t; };
+    var cl = clientLine();
+    var L = [B("תכנון מסכי לד · VideoPlus")];
+    if (cl) L.push(B(cl));
+    items.forEach(function (it) {
+      var r = it.r;
+      L.push("");
+      L.push(B("— " + it.name + " —"));
+      L.push(B("מידות: " + formatNum(r.width, 2) + " × " + formatNum(r.height, 2) + " מ׳"));
+      L.push(B("פיץ׳: P" + formatNum(r.pitch, 2)));
+      L.push(B("שטח: " + formatNum(r.area, 2) + " מ״ר"));
+      L.push(B("רזולוציה: " + formatNum(r.pxW, 0) + " × " + formatNum(r.pxH, 0)));
+      L.push(B("יחס תמונה: " + r.aspectMain));
+      if (r.powerOk) {
+        L.push(B("סוג מסך: " + (Number(r.wm2) === 800 ? "אאוטדור" : Number(r.wm2) === 500 ? "אינדור" : formatNum(r.wm2, 0) + " W/m²")));
+        if (r.plan.circuits > 0) L.push(B("נקודות חשמל: " + String(r.plan.askMain).replace(/\u200E/g, "")));
+      }
+      L.push(B("נקודות רשת: " + r.netCount + " (" + r.dataLines + " + ספייר)"));
+      L.push("בקר: " + (r.controller || "מעל 4 יציאות, להתאים לפי הצורך"));
+    });
+    var t = projectTotals(items);
+    L.push("");
+    L.push(B("סה״כ לפרויקט"));
+    t.rows.forEach(function (row) { L.push(row[0] + ": " + row[1]); });
+    L.push("");
+    L.push("הערכה לתכנון ראשוני.");
+    return L.join("\n");
+  }
+  function refreshSend() {
+    var multi = projectItems().length > 0;
+    if (multi) {
+      state.summary = projectText(false);
+      waBtn.href = "https://wa.me/?text=" + encodeURIComponent(projectText(true));
+      waBtn.classList.remove("is-off");
+      copyBtn.disabled = false; textBtn.disabled = false; pdfBtn.disabled = false;
+    } else if (state.ok) {
+      state.summary = summaryOf(state);
+      waBtn.href = "https://wa.me/?text=" + encodeURIComponent(summaryOf(state, true));
+    }
+    waBtn.textContent = multi ? "וואטסאפ (" + projectItems().length + ")" : "וואטסאפ";
+    pdfBtn.textContent = multi ? "PDF (" + projectItems().length + ")" : "שליחת PDF";
+  }
+
+  var sim = { img: null, pts: [], pos: null, drag: null };
+  var simCanvas = $("simCanvas");
+
+  function simLen() { return parseNum($("simLen").value); }
+  function simRect() {
+    if (!sim.img || sim.pts.length < 2 || !(simLen() > 0) || !state.ok) return null;
+    var dx = sim.pts[1].x - sim.pts[0].x, dy = sim.pts[1].y - sim.pts[0].y;
+    var ppm = Math.sqrt(dx * dx + dy * dy) / simLen();
+    if (!(ppm > 0)) return null;
+    var w = state.width * ppm, h = state.height * ppm;
+    if (!sim.pos) sim.pos = { x: (sim.pts[0].x + sim.pts[1].x) / 2, y: sim.img.height / 2 };
+    return { x: sim.pos.x - w / 2, y: sim.pos.y - h / 2, w: w, h: h };
+  }
+  function drawScene(ctx, k, ui) {
+    var img = sim.img;
+    ctx.drawImage(img, 0, 0, img.width * k, img.height * k);
+    var rr = simRect();
+    if (rr) {
+      var x = rr.x * k, y = rr.y * k, w = rr.w * k, h = rr.h * k;
+      ctx.fillStyle = "rgba(189,4,35,0.62)";
+      ctx.fillRect(x, y, w, h);
+      ctx.lineWidth = Math.max(2, ui * 3);
+      ctx.strokeStyle = "#ff2e4a";
+      ctx.strokeRect(x, y, w, h);
+      var fs = Math.max(10 * ui, Math.min(h * 0.16, w * 0.09));
+      ctx.fillStyle = "#fff";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.font = "700 " + fs + "px -apple-system, Segoe UI, Arial, sans-serif";
+      ctx.fillText(formatNum(state.width, 2) + " × " + formatNum(state.height, 2) + " m", x + w / 2, y + h / 2 - fs * 0.6);
+      ctx.font = "600 " + fs * 0.7 + "px -apple-system, Segoe UI, Arial, sans-serif";
+      ctx.fillText("P" + formatNum(state.pitch, 2) + " · " + formatNum(state.pxW, 0) + "×" + formatNum(state.pxH, 0), x + w / 2, y + h / 2 + fs * 0.6);
+    }
+    if (ui > 0 && sim.pts.length) {
+      ctx.strokeStyle = "#25D366"; ctx.fillStyle = "#25D366"; ctx.lineWidth = 2 * ui;
+      if (sim.pts.length === 2) {
+        ctx.setLineDash([6 * ui, 5 * ui]);
+        ctx.beginPath(); ctx.moveTo(sim.pts[0].x * k, sim.pts[0].y * k); ctx.lineTo(sim.pts[1].x * k, sim.pts[1].y * k); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      sim.pts.forEach(function (p) { ctx.beginPath(); ctx.arc(p.x * k, p.y * k, 6 * ui, 0, Math.PI * 2); ctx.fill(); });
+    }
+  }
+  function simHint() {
+    var t;
+    if (!sim.img) t = "התמונה נשארת במכשיר ולא עולה לשום מקום.";
+    else if (sim.pts.length === 0) t = "לוחצים על נקודה ראשונה של אורך ידוע, למשל קצה הקיר.";
+    else if (sim.pts.length === 1) t = "עכשיו לוחצים על הנקודה השנייה.";
+    else if (!(simLen() > 0)) t = "מקלידים את האורך בין שתי הנקודות.";
+    else if (!state.ok) t = "ממלאים מידות ופיץ׳ במחשבון למעלה.";
+    else t = "גוררים את המסך למקום הנכון.";
+    text("simHint", t);
+  }
+  function drawSim() {
+    simHint();
+    if (!sim.img) return;
+    var cssW = $("simStage").clientWidth || 320;
+    var dpr = window.devicePixelRatio || 1;
+    var k = (cssW / sim.img.width) * dpr;
+    simCanvas.width = Math.round(sim.img.width * k);
+    simCanvas.height = Math.round(sim.img.height * k);
+    var ctx = simCanvas.getContext("2d");
+    drawScene(ctx, k, dpr);
+    $("simRef").hidden = sim.pts.length < 2;
+    $("simActions").hidden = false;
+  }
+  function simPoint(e) {
+    var r = simCanvas.getBoundingClientRect();
+    return { x: ((e.clientX - r.left) / r.width) * sim.img.width, y: ((e.clientY - r.top) / r.height) * sim.img.height };
+  }
+  simCanvas.addEventListener("pointerdown", function (e) {
+    if (!sim.img) return;
+    var p = simPoint(e);
+    if (sim.pts.length < 2) {
+      sim.pts.push(p);
+      sim.pos = null;
+      drawSim();
+      if (sim.pts.length === 2) $("simLen").focus();
+      return;
+    }
+    var rr = simRect();
+    if (rr && p.x >= rr.x && p.x <= rr.x + rr.w && p.y >= rr.y && p.y <= rr.y + rr.h) {
+      sim.drag = { dx: p.x - sim.pos.x, dy: p.y - sim.pos.y };
+      try { simCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+      e.preventDefault();
+    }
+  });
+  simCanvas.addEventListener("pointermove", function (e) {
+    if (!sim.drag) return;
+    var p = simPoint(e);
+    sim.pos = { x: p.x - sim.drag.dx, y: p.y - sim.drag.dy };
+    drawSim();
+  });
+  ["pointerup", "pointercancel"].forEach(function (t) { simCanvas.addEventListener(t, function () { sim.drag = null; }); });
+  $("simFile").addEventListener("change", function () {
+    var file = this.files && this.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        sim.img = img; sim.pts = []; sim.pos = null;
+        $("simStage").hidden = false;
+        drawSim();
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+  $("simLen").addEventListener("input", function () { sim.pos = null; drawSim(); });
+  window.addEventListener("resize", function () { if (sim.img) drawSim(); });
+  var simBlob = null;
+  function saveSim() {
+    if (!sim.img) return;
+    var maxD = 2000, k = Math.min(1, maxD / Math.max(sim.img.width, sim.img.height));
+    var c = document.createElement("canvas");
+    c.width = Math.round(sim.img.width * k); c.height = Math.round(sim.img.height * k);
+    var ctx = c.getContext("2d");
+    drawScene(ctx, k, 0);
+    var cl = clientLine();
+    if (cl) {
+      var fs = Math.max(16, c.width * 0.028);
+      ctx.font = "700 " + fs + "px -apple-system, Segoe UI, Arial, sans-serif";
+      ctx.textAlign = "right"; ctx.textBaseline = "top";
+      ctx.fillStyle = "rgba(0,0,0,0.6)";
+      ctx.fillRect(0, 0, c.width, fs * 1.8);
+      ctx.fillStyle = "#fff";
+      ctx.fillText("VideoPlus · " + cl, c.width - fs * 0.6, fs * 0.4);
+    }
+    $("simOut").src = c.toDataURL("image/jpeg", 0.9);
+    simBlob = null;
+    if (c.toBlob) c.toBlob(function (b) { simBlob = b; }, "image/jpeg", 0.9);
+    $("simShare").hidden = !(navigator.canShare);
+    $("simDl").href = $("simOut").src;
+    $("simView").hidden = false;
+    document.body.classList.add("sheet-open");
+  }
+  function closeSimView() { $("simView").hidden = true; document.body.classList.remove("sheet-open"); }
+  $("simView").addEventListener("click", function (e) { if (e.target === $("simView")) closeSimView(); });
+  $("simDl").addEventListener("click", function (e) {
+    if (simBlob && viaClaude(e, simBlob, "VideoPlus - הדמיה.jpg")) return;
+  });
+
+
+  function cell(tr, txt) { var td = document.createElement("td"); td.textContent = txt; tr.appendChild(td); return td; }
+
+  function renderReverse() {
+    var w = parseNum($("r-w").value), h = parseNum($("r-h").value);
+    markField($("r-w"), $("r-w").value.trim() !== "" && !(w > 0));
+    markField($("r-h"), $("r-h").value.trim() !== "" && !(h > 0));
+    var on = w > 0 && h > 0;
+    text("ov-rev", on ? ltr(Math.round(w) + "×" + Math.round(h)) : "");
+    $("revTable").hidden = !on;
+    var body = $("revBody");
+    body.textContent = "";
+    if (!on) return;
+    reverseCalc(Math.round(w), Math.round(h)).forEach(function (row) {
+      var tr = document.createElement("tr");
+      cell(tr, "P" + formatNum(row.pitch, 2));
+      cell(tr, ltr(formatNum(row.w, 2) + " × " + formatNum(row.h, 2)));
+      cell(tr, ltr(formatNum(row.area, 1)) + " מ״ר");
+      body.appendChild(tr);
+    });
+  }
+
+  var cmpLast = null;
+  function cmpOne(prefix, main) {
+    var inp = {
+      width: parseNum($(prefix + "w").value),
+      height: parseNum($(prefix + "h").value),
+      pitch: parseNum($(prefix + "p").value),
+      wm2: main.wm2, price: main.price
+    };
+    ["w", "h", "p"].forEach(function (k) {
+      var el = $(prefix + k);
+      markField(el, el.value.trim() !== "" && !(parseNum(el.value) > 0));
+    });
+    return calc(inp);
+  }
+  function renderCompare(main) {
+    var a = cmpOne("c-a-", main), b = cmpOne("c-b-", main);
+    text("ov-cmp", (a.ok ? "P" + formatNum(a.pitch, 2) : "") + (a.ok && b.ok ? " מול " : "") + (b.ok ? "P" + formatNum(b.pitch, 2) : ""));
+    var on = a.ok || b.ok;
+    $("cmpTable").hidden = !on;
+    $("cmpWa").classList.toggle("is-off", !(a.ok && b.ok));
+    var body = $("cmpBody");
+    body.textContent = "";
+    cmpLast = { a: a, b: b };
+    if (!on) return;
+    var dash = "—";
+    var rows = [
+      ["פיץ׳", function (r) { return "P" + formatNum(r.pitch, 2); }],
+      ["מידות", function (r) { return ltr(formatNum(r.width, 2) + "×" + formatNum(r.height, 2)) + " מ׳"; }],
+      ["רזולוציה", function (r) { return ltr(formatNum(r.pxW, 0) + "×" + formatNum(r.pxH, 0)); }],
+      ["פיקסלים", function (r) { return ltr(formatNum(r.total, 0)); }],
+      ["שטח", function (r) { return ltr(formatNum(r.area, 2)) + " מ״ר"; }],
+      ["מרחק צפייה", function (r) { return ltr(formatNum(r.viewRec, 1)) + " מ׳+"; }],
+      ["הספק", function (r) { return r.powerOk ? ltr(formatFixed(r.watts / 1000, 2)) + " קו״ט" : dash; }],
+      ["נקודות חשמל", function (r) { return r.powerOk ? ltr(r.plan.circuits) + " × " + ltr("16A") : dash; }],
+      ["רשת", function (r) { return ltr(r.dataLines) + " + ספייר"; }],
+      ["בקר", function (r) { return r.controller ? r.controller.replace("NovaStar ", "") : "מעל 4"; }]
+    ];
+    if ((a.ok && a.price > 0) || (b.ok && b.price > 0)) rows.push(["מחיר לפני מע״מ", function (r) { return r.price > 0 ? ltr(formatNum(Math.round(r.priceTotal), 0)) : dash; }]);
+    rows.forEach(function (row) {
+      var tr = document.createElement("tr");
+      cell(tr, row[0]);
+      cell(tr, a.ok ? row[1](a) : dash);
+      cell(tr, b.ok ? row[1](b) : dash);
+      body.appendChild(tr);
+    });
+    if (a.ok && b.ok) $("cmpWa").href = "https://wa.me/?text=" + encodeURIComponent(compareText(a, b));
+  }
+  function compareText(a, b) {
+    var t = function (x) { return String(x).replace(/\u200E/g, ""); };
+    var one = function (name, r) {
+      var L = [
+        "*אפשרות " + name + ": P" + formatNum(r.pitch, 2) + "*",
+        "*מידות: " + formatNum(r.width, 2) + " × " + formatNum(r.height, 2) + " מ׳*",
+        "*רזולוציה: " + formatNum(r.pxW, 0) + " × " + formatNum(r.pxH, 0) + "*",
+        "*שטח: " + formatNum(r.area, 2) + " מ״ר*"
+      ];
+      if (r.powerOk) L.push("*נקודות חשמל: " + r.plan.circuits + " × 16A*");
+      L.push("*נקודות רשת: " + r.netCount + " (" + r.dataLines + " + ספייר)*");
+      if (r.powerOk) L.push("הספק מרבי: " + formatFixed(r.watts / 1000, 2) + " קו״ט");
+      L.push("מרחק צפייה: " + formatNum(r.viewRec, 1) + " מ׳ ומעלה");
+      L.push("בקר: " + (r.controller || "מעל 4 יציאות, להתאים לפי הצורך"));
+      if (r.price > 0) L.push("מחיר: " + formatNum(Math.round(r.priceTotal), 0) + " לפני מע״מ");
+      return L.map(t).join("\n");
+    };
+    var cl = clientLine();
+    return ["*השוואת מסכי LED · VideoPlus*"].concat(cl ? ["*" + cl + "*"] : [], ["", one("א׳", a)]).concat([, "", one("ב׳", b), "", "הערכה לתכנון ראשוני."]).join("\n");
+  }
+
+  function pdfData(r) {
+    var type = Number(r.wm2) === 800 ? "אאוטדור" : Number(r.wm2) === 500 ? "אינדור" : (r.powerOk ? formatNum(r.wm2, 0) + " W/m²" : "—");
+    var key = [
+      ["מידות", formatNum(r.width, 2) + " × " + formatNum(r.height, 2) + " מ׳"],
+      ["פיץ׳", "P" + formatNum(r.pitch, 2)],
+      ["שטח", formatNum(r.area, 2) + " מ״ר"],
+      ["רזולוציה", formatNum(r.pxW, 0) + " × " + formatNum(r.pxH, 0)],
+      ["יחס תמונה", r.aspectMain],
+      ["סוג מסך", type],
+      ["נקודות חשמל", r.powerOk && r.plan.circuits > 0 ? String(r.plan.askMain).replace(/\u200E/g, "") : "—"],
+      ["נקודות רשת", r.netCount + " (" + r.dataLines + " + ספייר)"]
+    ];
+    if (r.price > 0) key.push(["מחיר", formatNum(Math.round(r.priceTotal), 0) + " לפני מע״מ · " + formatNum(Math.round(r.priceVat), 0) + " כולל מע״מ"]);
+    var extra = ["פיקסלים: " + formatNum(r.total, 0), "מרחק צפייה מומלץ: " + formatNum(r.viewRec, 1) + " מ׳ ומעלה"];
+    if (r.mod) extra.push("מודולים: " + r.mod.cols + "×" + r.mod.rows + " = " + formatNum(r.mod.count, 0));
+    if (r.powerOk) {
+      extra.push("הספק מרבי: " + formatFixed(r.watts / 1000, 2) + " קו״ט · זרם " + formatNum(r.plan.ampSingle, 1) + "A חד־פאזי, " + formatNum(r.plan.ampPhase, 1) + "A לפאזה");
+      if (r.plan.askAlt) extra.push(String(r.plan.askAlt).replace(/\u200E/g, ""));
+    }
+    extra.push("בקר: " + (r.controller || "מעל 4 יציאות, להתאים לפי הצורך"));
+    return { key: key, extra: extra };
+  }
+
+  function wrapLines(ctx, txt, maxW) {
+    var words = String(txt).split(" "), lines = [], cur = "";
+    words.forEach(function (w) {
+      var t = cur ? cur + " " + w : w;
+      if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t;
+    });
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  function renderPdfPages(items, multi) {
+    var W = 1240, H = 1754, M = 96, R = W - M;
+    var FONT = " -apple-system, 'Segoe UI', Arial, sans-serif";
+    var pages = [], c, ctx, y;
+    var logo = document.querySelector(".logo");
+    var note = "הערכה ראשונית לתכנון בלבד. המידות, הצריכה וההתקנה הסופיות לפי מפרט היצרן והבדיקה באתר. את החשמל מחבר חשמלאי מוסמך.";
+    var bottom = H - M - 80;
+    function newPage(first) {
+      c = document.createElement("canvas"); c.width = W; c.height = H;
+      ctx = c.getContext("2d");
+      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
+      ctx.direction = "rtl"; ctx.textAlign = "right"; ctx.textBaseline = "alphabetic";
+      pages.push(c);
+      y = M;
+      try { if (logo && logo.naturalWidth) { var lh = first ? 74 : 48, lw = lh * logo.naturalWidth / logo.naturalHeight; ctx.drawImage(logo, R - lw, y, lw, lh); y += lh; } } catch (err) {}
+      if (first) {
+        y += 90;
+        ctx.fillStyle = "#1a1a1a"; ctx.font = "700 54px" + FONT; ctx.fillText(multi ? "תכנון מסכי לד" : "תכנון מסך לד", R, y);
+        var cl = clientLine();
+        if (cl) { y += 56; ctx.font = "700 34px" + FONT; ctx.fillText(cl, R, y); }
+        y += 50; ctx.fillStyle = "#706F6D"; ctx.font = "400 28px" + FONT;
+        ctx.fillText(new Date().toLocaleDateString("he-IL") + " · הערכה ראשונית לתכנון" + (multi ? " · " + items.length + " מסכים" : ""), R, y);
+        y += 34; ctx.fillStyle = "#BD0423"; ctx.fillRect(M, y, W - 2 * M, 6);
+        y += 20;
+      } else { y += 40; }
+    }
+    function ensure(h) { if (y + h > bottom) newPage(false); }
+    function keyRows(rows, rowFont, rowMin) {
+      var labelW = 330, valR = R - labelW, valW = valR - M;
+      rows.forEach(function (row) {
+        ctx.font = "700 " + rowFont + "px" + FONT;
+        var lines = wrapLines(ctx, row[1], valW);
+        var rowH = Math.max(rowMin, 26 + lines.length * (rowFont + 10));
+        ensure(rowH);
+        ctx.fillStyle = "#706F6D"; ctx.font = "400 " + (rowFont - 4) + "px" + FONT; ctx.fillText(row[0], R, y + rowFont + 12);
+        ctx.fillStyle = "#1a1a1a"; ctx.font = "700 " + rowFont + "px" + FONT;
+        lines.forEach(function (ln, i) { ctx.fillText(ln, valR, y + rowFont + 12 + i * (rowFont + 10)); });
+        y += rowH;
+        ctx.fillStyle = "#e6e6e6"; ctx.fillRect(M, y, W - 2 * M, 2);
+      });
+    }
+    function textLines(list, size, color) {
+      ctx.font = "400 " + size + "px" + FONT;
+      list.forEach(function (t) { wrapLines(ctx, t, W - 2 * M).forEach(function (ln) { ensure(size + 16); y += size + 15; ctx.fillStyle = color; ctx.font = "400 " + size + "px" + FONT; ctx.fillText(ln, R, y); }); });
+    }
+    newPage(true);
+    items.forEach(function (it, idx) {
+      var d = pdfData(it.r);
+      if (multi) {
+        ensure(150);
+        y += idx ? 46 : 30;
+        ctx.fillStyle = "#BD0423"; ctx.font = "700 38px" + FONT;
+        ctx.fillText(it.name || ("מסך " + (idx + 1)), R, y + 30);
+        y += 44;
+        keyRows(d.key, 30, 60);
+        textLines(["פיקסלים " + formatNum(it.r.total, 0) + " · צפייה " + formatNum(it.r.viewRec, 1) + " מ׳+ · בקר " + (it.r.controller ? it.r.controller.replace("NovaStar ", "") : "מעל 4 יציאות")], 25, "#555");
+      } else {
+        keyRows(d.key, 34, 76);
+        y += 40; ensure(60);
+        ctx.fillStyle = "#1a1a1a"; ctx.font = "700 30px" + FONT; ctx.fillText("פרטים נוספים", R, y);
+        textLines(d.extra, 27, "#444");
+      }
+    });
+    if (multi) {
+      var t = projectTotals(items);
+      ensure(320);
+      y += 50; ctx.fillStyle = "#1a1a1a"; ctx.fillRect(M, y, W - 2 * M, 4); y += 10;
+      ctx.font = "700 38px" + FONT; ctx.fillText("סה״כ לפרויקט", R, y + 36); y += 50;
+      keyRows(t.rows, 32, 64);
+    }
+    pages.forEach(function (pg, i) {
+      var cx = pg.getContext("2d");
+      cx.direction = "rtl"; cx.textAlign = "right";
+      cx.fillStyle = "#706F6D"; cx.font = "400 22px" + FONT;
+      var nl = wrapLines(cx, note, W - 2 * M), ny = H - M - (nl.length - 1) * 30;
+      nl.forEach(function (ln, j) { cx.fillText(ln, R, ny + j * 30); });
+      if (pages.length > 1) { cx.textAlign = "left"; cx.fillText((i + 1) + "/" + pages.length, M, ny - 40); }
+    });
+    return pages;
+  }
+
+  function projectTotals(items) {
+    var area = 0, watts = 0, circuits = 0, net = 0, lines = 0, powerAll = true, price = 0, priceAll = true;
+    items.forEach(function (it) {
+      var r = it.r;
+      area += r.area; net += r.netCount; lines += r.dataLines;
+      if (r.powerOk) { watts += r.watts; circuits += r.plan.circuits; } else powerAll = false;
+      if (r.price > 0) price += r.priceTotal; else priceAll = false;
+    });
+    var rows = [
+      ["מספר מסכים", String(items.length)],
+      ["שטח כולל", formatNum(area, 2) + " מ״ר"]
+    ];
+    if (powerAll) {
+      rows.push(["הספק כולל", formatFixed(watts / 1000, 2) + " קו״ט"]);
+      rows.push(["נקודות חשמל", circuits + " נקודות " + "16A" + " ייעודיות (לפי מסך)"]);
+      var plan = electricPlan(watts);
+      if (plan.threePhase) rows.push(["הזנה ללוח", "תלת־פאזי, לפחות 3×" + plan.breaker3 + "A לכל המסכים יחד"]);
+    }
+    rows.push(["נקודות רשת", net + " (" + lines + " + ספייר לכל מסך)"]);
+    if (price > 0) rows.push(["מחיר", formatNum(Math.round(price), 0) + " לפני מע״מ · " + formatNum(Math.round(price * (1 + CFG.vat)), 0) + " כולל מע״מ" + (priceAll ? "" : " (חלק מהמסכים)")]);
+    return { rows: rows, area: area, watts: watts, circuits: circuits, net: net, lines: lines, powerAll: powerAll, price: price };
+  }
+
+  var pdfUrl = null, pdfBlob = null, pdfFileName = "", dlNs = null;
+  try {
+    if (window.claude && window.claude.use) window.claude.use("downloads").then(function (n) { dlNs = n; }).catch(function () {});
+  } catch (err) {}
+  function viaClaude(e, data, name) {
+    if (!dlNs) return false;
+    e.preventDefault();
+    dlNs.save({ filename: name, data: data }).catch(function () {});
+    return true;
+  }
+  function pdfName() {
+    var base = (fClient.value.trim() || fProject.value.trim() || "LED").replace(/[\\/:*?"<>|]+/g, " ").trim();
+    return "VideoPlus - תכנון מסך לד - " + base + ".pdf";
+  }
+  function toJpg(c) {
+    var dataUrl = c.toDataURL("image/jpeg", 0.88);
+    var bin = atob(dataUrl.split(",")[1]), jpg = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) jpg[i] = bin.charCodeAt(i);
+    return { jpg: jpg, w: c.width, h: c.height, url: dataUrl };
+  }
+  function buildPdf() {
+    var items = projectItems();
+    var multi = items.length > 0;
+    if (!multi) items = [{ name: "", r: state }];
+    var pages = renderPdfPages(items, multi).map(toJpg);
+    var bytes = pdfFromJpegs(pages);
+    return { bytes: bytes, previews: pages.map(function (p) { return p.url; }), name: pdfName() };
+  }
+  function openPdf() {
+    if (!state.ok && !projectItems().length) return;
+    var p;
+    try { p = buildPdf(); } catch (err) { p = null; }
+    if (!p) return;
+    var blob = new Blob([p.bytes], { type: "application/pdf" });
+    pdfBlob = blob; pdfFileName = p.name;
+    if (pdfUrl) { try { URL.revokeObjectURL(pdfUrl); } catch (err) {} }
+    pdfUrl = URL.createObjectURL(blob);
+    var box = $("pdfImgs");
+    box.textContent = "";
+    p.previews.forEach(function (u) { var im = document.createElement("img"); im.src = u; im.alt = "תכנון המסך"; box.appendChild(im); });
+    $("pdfDl").href = pdfUrl; $("pdfDl").setAttribute("download", p.name);
+    var b64 = "";
+    try { var bs = ""; for (var bi = 0; bi < p.bytes.length; bi += 32768) bs += String.fromCharCode.apply(null, p.bytes.subarray(bi, bi + 32768)); b64 = btoa(bs); } catch (err) {}
+    $("pdfOpen").href = b64 ? "data:application/pdf;base64," + b64 : pdfUrl;
+    $("pdfDl").hidden = !dlNs;
+    var file = null;
+    try { file = new File([blob], p.name, { type: "application/pdf" }); } catch (err) {}
+    var canShareFile = false;
+    try { canShareFile = !!(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })); } catch (err) {}
+    $("pdfShare").hidden = !canShareFile;
+    $("pdfShare").onclick = function () {
+      navigator.share({ files: [file], title: p.name }).catch(function () {});
+    };
+    pdfView.hidden = false;
+    document.body.classList.add("sheet-open");
+    if (canShareFile) {
+      navigator.share({ files: [file], title: p.name }).catch(function () {});
+    }
+  }
+  function closePdf() {
+    pdfView.hidden = true;
+    document.body.classList.remove("sheet-open");
+  }
+
+  var HKEY = "vp-led-history";
+  var saveTimer = 0;
+  function loadHistory() {
+    try { var a = JSON.parse(localStorage.getItem(HKEY) || "[]"); return Array.isArray(a) ? a : []; } catch (err) { return []; }
+  }
+  function snapshot() {
+    return { c: fClient.value.trim(), pj: fProject.value.trim(), w: fWidth.value.trim(), h: fHeight.value.trim(), p: fPitch.value.trim(), pw: fPower.value.trim(), mw: fModW.value.trim(), mh: fModH.value.trim(), pr: fPrice.value.trim() };
+  }
+  function scheduleSave() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      if (!state.ok) return;
+      var snap = snapshot();
+      snap.res = formatNum(state.pxW, 0) + "×" + formatNum(state.pxH, 0);
+      var key = [snap.c, snap.pj, snap.w, snap.h, snap.p, snap.pw, snap.mw, snap.mh, snap.pr].join("|");
+      var list = loadHistory().filter(function (x) { return [x.c, x.pj, x.w, x.h, x.p, x.pw, x.mw, x.mh, x.pr].join("|") !== key; });
+      list.unshift(snap);
+      list = list.slice(0, 5);
+      try { localStorage.setItem(HKEY, JSON.stringify(list)); } catch (err) {}
+      drawHistory();
+    }, 2500);
+  }
+  function drawHistory() {
+    var list = loadHistory();
+    var box = $("histList");
+    $("history").hidden = list.length === 0;
+    box.textContent = "";
+    list.forEach(function (x, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "hist-item";
+      b.setAttribute("data-hist", String(i));
+      var type = Number(x.pw) === 800 ? "אאוטדור" : Number(x.pw) === 500 ? "אינדור" : x.pw + " W/m²";
+      var line = ltr(x.w + "×" + x.h) + " מ׳ · " + ltr("P" + x.p) + " · " + type;
+      if (x.c || x.pj) line = [x.c, x.pj].filter(Boolean).join(" · ") + " — " + line;
+      if (x.mw && x.mh) line += " · מודול " + ltr(x.mw + "×" + x.mh);
+      var strong = document.createElement("span");
+      strong.textContent = line;
+      var small = document.createElement("small");
+      small.textContent = x.res || "";
+      b.appendChild(strong);
+      b.appendChild(small);
+      box.appendChild(b);
+    });
+  }
+  function restoreHistory(i) {
+    var x = loadHistory()[i];
+    if (!x) return;
+    fWidth.value = x.w; fHeight.value = x.h; fPitch.value = x.p; fPower.value = x.pw;
+    fClient.value = x.c || ""; fProject.value = x.pj || "";
+    fModW.value = x.mw || ""; fModH.value = x.mh || ""; fPrice.value = x.pr || "";
+    manualPitch = false;
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  document.addEventListener("click", function (e) {
+    var step = e.target.closest("[data-step]");
+    if (step) {
+      var input = $(step.getAttribute("data-step"));
+      var cur = parseNum(input.value);
+      if (!Number.isFinite(cur)) cur = 0;
+      var next = roundStep(Math.round((cur + 0.1 * Number(step.getAttribute("data-dir"))) * 10) / 10);
+      if (next < 0.1) next = 0.1;
+      input.value = String(next);
+      render();
+      return;
+    }
+    var set = e.target.closest("[data-set]");
+    if (set) {
+      $(set.getAttribute("data-set")).value = set.getAttribute("data-val");
+      render();
+      return;
+    }
+    var mc = e.target.closest("[data-mod]");
+    if (mc) {
+      var mv = Number(mc.getAttribute("data-mod"));
+      fModW.value = String(Math.floor(mv / 1000)); fModH.value = String(mv % 1000);
+      render();
+      return;
+    }
+    if (e.target.closest("#modClear")) { fModW.value = ""; fModH.value = ""; render(); return; }
+    if (e.target.closest("#fit169")) {
+      var mw = parseNum(fModW.value), mh = parseNum(fModH.value), cw = parseNum(fWidth.value);
+      if (mw > 0 && mh > 0) {
+        var f = fit169(cw > 0 ? cw : 4, mw, mh);
+        fWidth.value = String(roundStep(f.w));
+        fHeight.value = String(roundStep(f.h));
+        render();
+      }
+      return;
+    }
+    var rv = e.target.closest("[data-rev]");
+    if (rv) {
+      var pr = rv.getAttribute("data-rev").split("x");
+      $("r-w").value = pr[0]; $("r-h").value = pr[1];
+      renderReverse();
+      return;
+    }
+    if (e.target.closest("#cmpFill")) {
+      $("c-a-w").value = fWidth.value; $("c-a-h").value = fHeight.value; $("c-a-p").value = fPitch.value;
+      render();
+      return;
+    }
+    if (e.target.closest("#pdfBtn")) { openPdf(); return; }
+    if (e.target.closest("#projAdd")) {
+      if (!state.ok) return;
+      var sn = snapshot();
+      sn.name = "";
+      project.push(sn); saveProject(); drawProject(); refreshSend();
+      var btn = $("projAdd"); btn.textContent = "נוסף ✓"; setTimeout(function () { btn.textContent = "+ הוספת המסך הזה לפרויקט"; }, 1200);
+      return;
+    }
+    if (e.target.closest("#projClear")) { project = []; saveProject(); drawProject(); refreshSend(); return; }
+    if (e.target.closest("#simReset")) { sim.pts = []; sim.pos = null; drawSim(); return; }
+    if (e.target.closest("#simSave")) { saveSim(); return; }
+    if (e.target.closest("#simViewClose")) { closeSimView(); return; }
+    if (e.target.closest("#simShare")) {
+      if (simBlob && navigator.canShare) {
+        try {
+          var file = new File([simBlob], "videoplus-led.jpg", { type: "image/jpeg" });
+          if (navigator.canShare({ files: [file] })) navigator.share({ files: [file], title: "הדמיית מסך LED" }).catch(function () {});
+        } catch (err) {}
+      }
+      return;
+    }
+    if (e.target.closest("#pdfClose")) { closePdf(); return; }
+    var hb = e.target.closest("[data-hist]");
+    if (hb) { restoreHistory(Number(hb.getAttribute("data-hist"))); return; }
+    var pc = e.target.closest("[data-pitch]");
+    if (pc) { manualPitch = false; fPitch.value = pc.getAttribute("data-pitch"); render(); return; }
+    var tp = e.target.closest("[data-type]");
+    if (tp) {
+      screenType = tp.getAttribute("data-type");
+      fPower.value = String(CFG.typePower[screenType]);
+      render();
+    }
+  });
+
+  otherPitch.addEventListener("change", function () {
+    if (otherPitch.value === "manual") {
+      manualPitch = true;
+      $("customPitch").hidden = false;
+      otherPitch.classList.add("on");
+      pressChips("[data-pitch]", "data-pitch", NaN);
+      fPitch.focus();
+      return;
+    }
+    if (otherPitch.value) { manualPitch = false; fPitch.value = otherPitch.value; render(); }
+  });
+
+  var inputs = [fWidth, fHeight, fPitch, fPower, fModW, fModH, fPrice];
+  inputs.forEach(function (inp) {
+    inp.addEventListener("focus", function () {
+      setTimeout(function () { try { inp.select(); inp.setSelectionRange(0, inp.value.length); } catch (err) {} }, 0);
+    });
+  });
+
+  function copyWithCommand(t) {
+    var ta = document.createElement("textarea");
+    ta.value = t;
+    ta.setAttribute("readonly", "");
+    ta.setAttribute("inputmode", "none");
+    ta.style.cssText = "position:fixed;top:0;inset-inline-start:0;width:2px;height:2px;opacity:0;font-size:16px;";
+    document.body.appendChild(ta);
+    ta.focus(); ta.select(); ta.setSelectionRange(0, t.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+
+  function copyText(t) {
+    if (window.isSecureContext && navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(t).then(function () { return true; }).catch(function () { return copyWithCommand(t); });
+    }
+    return Promise.resolve(copyWithCommand(t));
+  }
+
+  function flashCopied() {
+    copyBtn.textContent = "הועתק";
+    copyBtn.classList.add("is-done");
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(function () {
+      copyBtn.textContent = "העתק תוצאות";
+      copyBtn.classList.remove("is-done");
+    }, 1600);
+  }
+
+  function openSheet(copied) {
+    sheetText.value = state.summary;
+    sheetStatus.textContent = copied ? "הועתק ללוח. אפשר גם ללחוץ לחיצה ארוכה ולשתף." : "לוחצים לחיצה ארוכה על הטקסט, ואז מעתיקים או משתפים.";
+    sheetStatus.classList.toggle("is-hint", !copied);
+    scrollY = window.scrollY || 0;
+    document.body.style.top = "-" + scrollY + "px";
+    document.body.classList.add("sheet-open");
+    sheet.hidden = false;
+    sheetClose.focus();
+  }
+
+  function closeSheet() {
+    if (sheet.hidden) return;
+    sheet.hidden = true;
+    document.body.classList.remove("sheet-open");
+    document.body.style.top = "";
+    window.scrollTo(0, scrollY);
+    if (sheetReturn && sheetReturn.focus) sheetReturn.focus();
+  }
+
+  function shareSummary() {
+    if (!state.ok || !navigator.share) return;
+    navigator.share({ title: "מחשבון מסך LED", text: state.summary }).catch(function () {});
+  }
+
+  form.addEventListener("submit", function (e) { e.preventDefault(); });
+  form.addEventListener("input", render);
+  $("extras").addEventListener("input", render);
+  $("projDetails").addEventListener("input", render);
+  $("priceBox").addEventListener("input", render);
+  pdfView.addEventListener("click", function (e) { if (e.target === pdfView) closePdf(); });
+  $("pdfDl").addEventListener("click", function (e) { if (pdfBlob) viaClaude(e, pdfBlob, pdfFileName); });
+  $("extras").addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && e.target.tagName === "INPUT") e.target.blur();
+  });
+  form.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && e.target.tagName === "INPUT") e.target.blur();
+  });
+
+  $("reset").addEventListener("click", function () {
+    fWidth.value = "4"; fHeight.value = "2.25"; fPitch.value = "2.5"; fPower.value = String(CFG.typePower.indoor);
+    screenType = "indoor";
+    manualPitch = false;
+    fModW.value = ""; fModH.value = ""; fPrice.value = ""; fClient.value = ""; fProject.value = "";
+    render();
+  });
+
+  copyBtn.addEventListener("click", function () {
+    if (!state.ok && !projectItems().length) return;
+    sheetReturn = copyBtn;
+    copyText(state.summary).then(function (ok) {
+      if (ok && window.isSecureContext) flashCopied();
+      else openSheet(!!ok);
+    });
+  });
+  textBtn.addEventListener("click", function () {
+    if (!state.ok && !projectItems().length) return;
+    sheetReturn = textBtn;
+    copyText(state.summary).then(function (ok) { openSheet(!!ok); });
+  });
+  shareBtn.addEventListener("click", shareSummary);
+  sheetShare.addEventListener("click", shareSummary);
+  sheetClose.addEventListener("click", closeSheet);
+  sheet.addEventListener("click", function (e) { if (e.target === sheet) closeSheet(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeSheet(); if (!pdfView.hidden) closePdf(); } });
+
+  if (navigator.share) {
+    sheetShare.hidden = false;
+  } else if (sheetShare.parentNode) {
+    sheetShare.parentNode.hidden = true;
+  }
+
+  if (window.visualViewport) {
+    var syncDock = function () {
+      var keyboard = window.innerHeight - window.visualViewport.height > 120;
+      dock.classList.toggle("dock-hide", keyboard);
+    };
+    window.visualViewport.addEventListener("resize", syncDock);
+    window.visualViewport.addEventListener("scroll", syncDock);
+  }
+
+  drawHistory();
+  drawProject();
+  render();
+})();
+</script>
+
+<script>if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});</script>
+</body>
+</html>
