@@ -2228,6 +2228,6 @@
 })();
 </script>
 
-<script>if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});</script>
+<script>if ("serviceWorker" in navigator && location.protocol === "https:") { var hadCtl = !!navigator.serviceWorker.controller, reloaded = false; navigator.serviceWorker.addEventListener("controllerchange", function () { if (hadCtl && !reloaded) { reloaded = true; location.reload(); } }); navigator.serviceWorker.register("sw.js").then(function (r) { r.update(); }).catch(function () {}); document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") navigator.serviceWorker.getRegistration().then(function (r) { if (r) r.update(); }); }); }</script>
 </body>
 </html>
