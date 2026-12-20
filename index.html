@@ -581,6 +581,35 @@
   .proj-add:active { transform: scale(0.985); }
   .sim-red > summary { color: #ff4d61; }
   .sim-red > summary::after { border-color: #ff4d61; }
+
+  /* readability pass */
+  body { font-size: 18px; }
+  .kicker { font-size: 15px; color: #c9c7c5; }
+  .step-title { display: flex; align-items: center; gap: 10px; margin: 4px 0 12px; font-size: 18px; font-weight: 700; color: var(--text); }
+  .step-title > span { flex: 0 0 30px; height: 30px; border-radius: 50%; background: var(--mint); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; }
+  .step-title small { color: var(--muted); font-weight: 500; font-size: 14px; }
+  .dim-row { grid-template-columns: 56px 52px minmax(0,1fr) 52px; }
+  .dim-row > b { font-size: 17px; }
+  .dim-row .step-btn { width: 52px; height: 54px; font-size: 28px; }
+  .field-box { min-height: 54px; }
+  .field-box input { font-size: 20px; }
+  .pitch-grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+  .pitch-grid .chip { height: 48px; font-size: 17px; }
+  .seg button { min-height: 58px; font-size: 18px; }
+  .seg small { font-size: 13px; }
+  .mini-details { margin-top: 10px; }
+  .mini-details summary { color: var(--muted); font-size: 14px; min-height: 40px; display: flex; align-items: center; cursor: pointer; }
+  .results-title { margin: 18px 4px 2px; font-size: 20px; font-weight: 700; }
+  .hero-num { font-size: clamp(34px, 10vw, 46px); }
+  .trio span { font-size: 13px; color: #c9c7c5; }
+  .trio strong { font-size: 22px; }
+  .side { font-size: 14px; }
+  .side b { font-size: 17px; }
+  .ask-box p { font-size: 16px; }
+  .more summary { font-size: 17px; min-height: 54px; }
+  .opt summary { font-size: 16px; min-height: 54px; }
+  .hint { font-size: 14px; }
+  .dock-grid .copy-btn, .dock-grid .ghost-btn { height: 52px; font-size: 17px; }
   [hidden] { display: none !important; }
   @media (prefers-reduced-motion: reduce) {
     .copy-btn:active, .ghost-btn:active, .chip:active, .text-btn:active { transform: none; }
@@ -614,6 +643,7 @@
   </header>
 
   <form id="form" class="card" autocomplete="off">
+    <p class="step-title"><span>1</span>גודל המסך</p>
     <div class="dim-row">
       <b>רוחב</b>
       <button type="button" class="step-btn" data-step="f-width" data-dir="-1" aria-label="להקטין רוחב ב־10 ס״מ">−</button>
@@ -635,7 +665,7 @@
 
     <div class="divider"></div>
 
-    <p class="sec-label">פיץ׳</p>
+    <p class="step-title"><span>2</span>פיץ׳ <small>המרחק בין הנורות, במ״מ</small></p>
     <div class="pitch-grid" id="pitchChips">
       <button type="button" class="chip" data-pitch="3.9">P3.9</button>
       <button type="button" class="chip" data-pitch="3">P3</button>
@@ -675,10 +705,13 @@
 
     <div class="divider"></div>
 
+    <p class="step-title"><span>3</span>איפה המסך יעמוד?</p>
     <div class="seg" id="typeSeg">
-      <button type="button" data-type="indoor" aria-pressed="true">אינדור</button>
-      <button type="button" data-type="outdoor" aria-pressed="false">אאוטדור</button>
+      <button type="button" data-type="indoor" aria-pressed="true">בפנים<small>אינדור</small></button>
+      <button type="button" data-type="outdoor" aria-pressed="false">בחוץ<small>אאוטדור</small></button>
     </div>
+    <details class="mini-details">
+    <summary>צריכת חשמל לפי המפרט (לא חובה)</summary>
     <label class="power-edit">
       <span>צריכה מרבית</span>
       <span class="field-box">
@@ -686,33 +719,35 @@
         <span class="unit" dir="ltr">W/m²</span>
       </span>
     </label>
+    </details>
   </form>
 
   <p id="warn" class="warn" hidden></p>
 
   <div class="live" id="results">
+    <p class="results-title">התוצאות</p>
     <div class="stack">
       <section class="card" aria-label="רזולוציה">
-        <p class="kicker">רזולוציה</p>
+        <p class="kicker">רזולוציה (נקודות אור)</p>
         <p class="hero-num"><bdi class="num" id="resolution" dir="ltr">1,600 × 900</bdi></p>
         <p class="res-sub" id="pixelLine"></p>
         <p class="res-sub" id="modLine" hidden></p>
         <div class="trio">
-          <div><span>יחס</span><strong><bdi class="num" id="aspect" dir="ltr">16:9</bdi></strong></div>
+          <div><span>צורת המסך</span><strong><bdi class="num" id="aspect" dir="ltr">16:9</bdi></strong></div>
           <div><span>שטח</span><strong><bdi class="num" id="area" dir="ltr">9</bdi> <small id="areaUnit">מ״ר</small></strong></div>
-          <div><span>מרחק צפייה</span><strong><bdi class="num" id="distance" dir="ltr">3.1</bdi> <small id="distanceUnit">מ׳+</small></strong></div>
+          <div><span>לצפייה מ־</span><strong><bdi class="num" id="distance" dir="ltr">3.1</bdi> <small id="distanceUnit">מ׳+</small></strong></div>
         </div>
       </section>
 
       <section class="card power-card" aria-label="חשמל">
         <div class="row-split">
           <div>
-            <p class="kicker">הספק מרבי</p>
+            <p class="kicker">חשמל: הספק מרבי</p>
             <p class="big"><bdi class="num" id="kw" dir="ltr">4.50</bdi> <span id="kwUnit" style="font-size:18px">קו״ט</span></p>
           </div>
           <div class="side" id="ampGrid">
-            <div><b><bdi class="num" id="ampSingle" dir="ltr">—</bdi></b> חד־פאזי</div>
-            <div><b><bdi class="num" id="ampThree" dir="ltr">—</bdi></b> לפאזה</div>
+            <div><b><bdi class="num" id="ampSingle" dir="ltr">—</bdi></b> בפאזה אחת</div>
+            <div><b><bdi class="num" id="ampThree" dir="ltr">—</bdi></b> לכל פאזה בתלת־פאזי</div>
           </div>
         </div>
         <div class="reco">
@@ -731,7 +766,7 @@
       <section class="card net-card" aria-label="רשת">
         <div class="row-split">
           <div>
-            <p class="kicker">נקודות רשת</p>
+            <p class="kicker">נקודות רשת (כולל ספייר)</p>
             <p class="reco-phrase" id="netBreakdown"></p>
             <p class="res-sub" id="controller"></p>
           </div>
@@ -741,7 +776,7 @@
 
       <section class="card proj-card" aria-label="מסכים בפרויקט">
         <div class="row-split">
-          <p class="kicker">מסכים בפרויקט</p>
+          <p class="kicker">כמה מסכים באותו פרויקט?</p>
           <span class="proj-count" id="projCount"></span>
         </div>
         <button type="button" class="proj-add" id="projAdd">+ הוספת המסך הזה לפרויקט</button>
